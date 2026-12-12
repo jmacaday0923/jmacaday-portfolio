@@ -31,7 +31,7 @@ const projectList = list(
 
 const serviceList = list(
   services.items.map(
-    ({ title, text, tools }) => `**${title}**: ${text} (${tools})`,
+    ({ title, text, tools }) => `**${title}**: ${text} (${tools.replaceAll(" · ", ", ")})`,
   ),
 );
 
