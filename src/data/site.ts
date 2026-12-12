@@ -1,0 +1,226 @@
+import {
+  Gauge,
+  LayoutTemplate,
+  Puzzle,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
+
+export type NavLink = { label: string; href: string };
+
+export type Service = {
+  icon: LucideIcon;
+  title: string;
+  text: string;
+  tools: string;
+};
+
+export type Step = { title: string; text: string };
+
+export type ToolGroup = { title: string; tools: string[] };
+
+export const site = {
+  name: "John Macaday",
+  jobTitle: "Web Developer",
+  url: "https://johnmacaday.com",
+  title: "John Macaday | Freelance WordPress Developer",
+  description:
+    "Web developer with 7+ years of building, fixing and speeding up WordPress sites. Design, code, technical SEO and automations from one person.",
+  location: "Quezon City, Philippines",
+  address: { locality: "Quezon City", country: "PH" },
+  hours: "10 AM to 7 PM AEST, US overlap on request",
+
+  // TODO: replace with real details
+  email: "your-email@example.com",
+  githubUrl: "https://github.com/your-username",
+  // TODO: replace public/resume.pdf with the real file
+  resumeUrl: "/resume.pdf",
+};
+
+export const cta = { label: "Start a project", href: "/contact" };
+
+export const navLinks: NavLink[] = [
+  { label: "Work", href: "/#work" },
+  { label: "Services", href: "/#services" },
+  { label: "Process", href: "/#process" },
+  { label: "About", href: "/#about" },
+];
+
+export const hero = {
+  status: "Available for new projects",
+  title: "Websites that load fast, rank well and are",
+  titleAccent: "easy to run.",
+  text: "I'm John, a web developer with 7+ years of building, fixing and speeding up WordPress sites for businesses and schools in New Zealand, Australia, the USA and Ireland. You get the design, the code, the SEO and the automations behind it, from one person.",
+  secondaryCta: { label: "See my work", href: "/#work" },
+  // TODO: replace public/images/portrait.jpg with a real photo (4:5)
+  portrait: {
+    src: "/images/portrait.jpg",
+    alt: "Portrait of John Macaday",
+  },
+  nowBuilding: {
+    label: "Now building",
+    text: "Divi 5 + WooCommerce online stores",
+  },
+  locationBadge: "Quezon City, PH · GMT+8",
+};
+
+export const proofPoints = [
+  { value: "7+ years", text: "building and maintaining websites" },
+  { value: "10–20+", text: "WordPress sites looked after at once" },
+  { value: "4 countries", text: "NZ, Australia, the USA and Ireland" },
+  { value: "BS CompSci", text: "a Computer Science degree behind every build" },
+];
+
+export const services = {
+  label: "What I do",
+  title:
+    "One developer for the whole job, from first layout to the last redirect.",
+  note: "No hand-offs between a designer, a developer and an SEO person. I scope it, build it and keep it running.",
+  items: [
+    {
+      icon: LayoutTemplate,
+      title: "WordPress builds",
+      text: "New sites and full rebuilds, from your Figma file or from scratch. Moving off Wix, GoDaddy or Squarespace too.",
+      tools: "Elementor Pro · Divi · ACF · Figma to WP",
+    },
+    {
+      icon: Puzzle,
+      title: "Custom features",
+      text: "When a plugin won't cut it: custom post types, live filters, custom plugins and WooCommerce stores built around how you sell.",
+      tools: "PHP · JavaScript · MySQL · WooCommerce",
+    },
+    {
+      icon: Gauge,
+      title: "Technical SEO & speed",
+      text: "Full crawl audits, fixed indexing issues, schema markup and lighter pages, so Google finds you and visitors stay.",
+      tools: "Screaming Frog · GA4 · Search Console · Rank Math",
+    },
+    {
+      icon: Workflow,
+      title: "Automations",
+      text: "Forms that land in your CRM, follow-up emails and texts that send themselves, and fewer jobs done by hand.",
+      tools: "Zapier · HubSpot · Mailchimp · Python",
+    },
+  ] satisfies Service[],
+};
+
+export const work = {
+  label: "Selected work",
+  title: "Sites real people use every day.",
+};
+
+export const workProcess = {
+  label: "How we'd work",
+  title: "Clear steps, no surprises.",
+  steps: [
+    {
+      title: "Scope",
+      text: "A short call to agree what the site must do, what done looks like, the timeline and the price.",
+    },
+    {
+      title: "Build",
+      text: "I build on a private staging site, so you can click through real pages and give feedback as it takes shape.",
+    },
+    {
+      title: "Launch",
+      text: "Speed, SEO, redirects, forms and analytics are checked before go-live, so nothing breaks on day one.",
+    },
+    {
+      title: "Look after",
+      text: "Updates, backups, fixes and new pages when you need them. Plus a short guide so your team can edit with confidence.",
+    },
+  ] satisfies Step[],
+};
+
+export const about = {
+  label: "About me",
+  title: "I like owning the technical side, so you don't have to.",
+  paragraphs: [
+    "I have a BS in Computer Science and years of agency work alongside designers, QA and project managers. I've scoped projects, advised on what's realistic to build, and led small dev teams.",
+    "Today I work remotely from Quezon City, during Australia and New Zealand business hours, with overlap for US clients. During my working hours I usually reply within minutes.",
+  ],
+  toolsTitle: "Tools I work with",
+  toolGroups: [
+    {
+      title: "Build",
+      tools: [
+        "WordPress",
+        "Elementor Pro",
+        "Divi",
+        "ACF",
+        "WooCommerce",
+        "Figma",
+      ],
+    },
+    {
+      title: "Code",
+      tools: [
+        "PHP",
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Python",
+        "MySQL",
+        "Git",
+      ],
+    },
+    {
+      title: "Grow & automate",
+      tools: [
+        "Screaming Frog",
+        "GA4",
+        "Search Console",
+        "Zapier",
+        "HubSpot",
+        "Mailchimp",
+      ],
+    },
+  ] satisfies ToolGroup[],
+};
+
+export const ctaBand = {
+  title: "Got a site to build, fix or speed up?",
+  text: "Tell me what you need. You'll get a clear plan and a quote, usually within a day.",
+};
+
+export const contact = {
+  metaTitle: "Start a project",
+  metaDescription:
+    "Tell me about your WordPress site. You'll get questions, a clear plan and a quote, usually within a day.",
+  label: "Start a project",
+  title: "Tell me about your site.",
+  text: "A few details are enough. I'll come back with questions, a plan and a quote. No pressure, no sales call unless you want one.",
+  nextTitle: "What happens next",
+  nextSteps: [
+    "I read your message and reply, usually within minutes during my working hours.",
+    "We agree on scope, timeline and price, in writing.",
+    "I start building on a staging site you can check anytime.",
+  ],
+  needs: [
+    "New website",
+    "Redesign or rebuild",
+    "Online store",
+    "Fixes and maintenance",
+    "SEO and speed",
+    "Automations",
+  ],
+  budgets: [
+    "Not sure yet",
+    "Under $1,000",
+    "$1,000 to $3,000",
+    "$3,000 to $6,000",
+    "$6,000+",
+    "Ongoing monthly support",
+  ],
+  timelines: [
+    "Flexible",
+    "As soon as possible",
+    "Within a month",
+    "1 to 3 months",
+  ],
+};
+
+export const notFound = {
+  title: "This page isn't here.",
+  text: "The link may be old or mistyped. Here are two good places to go next.",
+};
