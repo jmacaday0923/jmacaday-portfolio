@@ -19,6 +19,24 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*/)?index\.html$ https://johnmacaday.com/$1 [R=301,L]
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.*[^/])$ https://johnmacaday.com/$1/ [R=301,L]
+
+  # Markdown for AI agents that ask for it
+  RewriteCond %{HTTP:Accept} text/markdown
+  RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
+  RewriteRule ^(.*/)?$ /$1index.md [L]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddCharset utf-8 .md .txt
+</IfModule>
+
+# Tells AI agents where the site summary and the Markdown version are
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.(html|md)$">
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain", <index.md>; rel="alternate"; type="text/markdown"'
+    Header append Vary Accept
+  </FilesMatch>
 </IfModule>
 
 # Hashed build files never change, so browsers can keep them

@@ -19,7 +19,10 @@ export function pageMetadata({
   return {
     title: title ?? { absolute: site.title },
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      types: { "text/markdown": `${path}index.md` },
+    },
     openGraph: {
       type: "website",
       locale: "en_US",

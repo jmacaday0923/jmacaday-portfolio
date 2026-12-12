@@ -28,11 +28,14 @@ export const site = {
     "Web developer with 7+ years of building, fixing and speeding up WordPress sites. Design, code, technical SEO and automations from one person.",
   location: "Quezon City, Philippines",
   address: { locality: "Quezon City", country: "PH" },
+  areaServed: ["New Zealand", "Australia", "United States", "Ireland"],
   hours: "10 AM to 7 PM AEST, US overlap on request",
 
   email: "info@johnmacaday.com",
   githubUrl: "https://github.com/jmacaday0923",
   resumeUrl: "/resume.pdf",
+
+  updated: "2026-12-12",
 };
 
 export const cta = { label: "Start a project", href: "/contact" };

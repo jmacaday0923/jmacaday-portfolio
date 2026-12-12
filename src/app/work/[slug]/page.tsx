@@ -7,6 +7,7 @@ import { ClientQuote } from "@/components/case-study/ClientQuote";
 import { FeatureSteps } from "@/components/case-study/FeatureSteps";
 import { ProjectMeta } from "@/components/case-study/ProjectMeta";
 import { TextBlock } from "@/components/case-study/TextBlock";
+import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -17,6 +18,7 @@ import { caseStudies, getCaseStudy } from "@/data/projects";
 import { cta } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/metadata";
+import { caseStudyStructuredData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -51,6 +53,7 @@ export default async function CaseStudyPage({
 
   return (
     <PageShell>
+      <JsonLd data={caseStudyStructuredData(project)} />
       <Container className="pt-10 pb-18 md:pt-16 md:pb-24">
         <Link
           href="/#work"

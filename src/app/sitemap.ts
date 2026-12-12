@@ -5,11 +5,12 @@ import { site } from "@/data/site";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    "/",
-    ...caseStudies.map(({ slug }) => `/work/${slug}/`),
-    "/contact/",
+  return [
+    { url: `${site.url}/`, lastModified: site.updated },
+    ...caseStudies.map(({ slug, caseStudy }) => ({
+      url: `${site.url}/work/${slug}/`,
+      lastModified: caseStudy.updated,
+    })),
+    { url: `${site.url}/contact/`, lastModified: site.updated },
   ];
-
-  return paths.map((path) => ({ url: `${site.url}${path}` }));
 }

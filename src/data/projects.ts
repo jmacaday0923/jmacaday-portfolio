@@ -19,6 +19,7 @@ export type CaseStudy = {
   result?: string;
   quote?: { text: string; name: string; role: string };
   closing: { label: string; title: string };
+  updated: string;
 };
 
 export type Project = {
@@ -102,6 +103,7 @@ export const projects: Project[] = [
         label: "Need something like this?",
         title: "Let's talk about your catalogue.",
       },
+      updated: "2026-12-12",
     },
   },
   {

@@ -1,0 +1,151 @@
+import { projects, type CaseStudyProject } from "@/data/projects";
+import {
+  about,
+  contact,
+  hero,
+  proofPoints,
+  services,
+  site,
+  workProcess,
+} from "@/data/site";
+
+const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
+
+const summary = `${site.name} is a freelance WordPress developer based in ${site.location}.`;
+
+const contactDetails = list([
+  `Project form: ${site.url}/contact/`,
+  `Email: ${site.email}`,
+  `Location: ${site.location}`,
+  `Hours: ${site.hours}`,
+  `GitHub: ${site.githubUrl}`,
+  `Resume: ${site.url}${site.resumeUrl}`,
+]);
+
+const projectList = list(
+  projects.map(({ slug, title, url, description, caseStudy }) => {
+    const link = caseStudy ? `${site.url}/work/${slug}/index.md` : url;
+    return `[${title}](${link}): ${description}`;
+  }),
+);
+
+const serviceList = list(
+  services.items.map(
+    ({ title, text, tools }) => `**${title}**: ${text} (${tools})`,
+  ),
+);
+
+export function markdownResponse(body: string) {
+  return new Response(`${body.trim()}\n`, {
+    headers: { "Content-Type": "text/markdown; charset=utf-8" },
+  });
+}
+
+export const llmsText = `
+# ${site.name}
+
+> ${summary} ${site.description}
+
+${hero.text}
+
+## Pages
+
+- [Home](${site.url}/index.md): services, selected work, process and background
+- [Start a project](${site.url}/contact/index.md): how to get in touch and what happens next
+
+## Services
+
+${serviceList}
+
+## Work
+
+${projectList}
+
+## Contact
+
+${contactDetails}
+`;
+
+export const homeMarkdown = `
+# ${site.name}, ${site.jobTitle}
+
+${summary}
+
+${hero.title} ${hero.titleAccent}
+
+${hero.text}
+
+${list(proofPoints.map(({ value, text }) => `${value}: ${text}`))}
+
+## Services
+
+${services.title} ${services.note}
+
+${serviceList}
+
+## Selected work
+
+${projectList}
+
+## Process
+
+${list(workProcess.steps.map(({ title, text }) => `**${title}**: ${text}`))}
+
+## About
+
+${about.paragraphs.join("\n\n")}
+
+${list(about.toolGroups.map(({ title, tools }) => `${title}: ${tools.join(", ")}`))}
+
+## Contact
+
+${hero.status}.
+
+${contactDetails}
+`;
+
+export const contactMarkdown = `
+# ${contact.metaTitle} with ${site.name}
+
+${summary}
+
+${contact.text}
+
+${contactDetails}
+
+## ${contact.nextTitle}
+
+${list(contact.nextSteps)}
+`;
+
+export function caseStudyMarkdown({ title, url, caseStudy }: CaseStudyProject) {
+  const { feature, result, quote } = caseStudy;
+
+  return `
+# ${title}: ${caseStudy.title}
+
+${caseStudy.intro}
+
+${list([
+  `Role: ${caseStudy.role}`,
+  `Stack: ${caseStudy.stack}`,
+  `Market: ${caseStudy.market}`,
+  `Live site: ${url}`,
+  `Built by: ${site.name}, ${site.url}/`,
+])}
+
+## The brief
+
+${caseStudy.brief}
+
+## What I built
+
+${caseStudy.built}
+
+## ${feature.title}
+
+${list(feature.steps.map((step) => `**${step.title}**: ${step.text}`))}
+${result ? `\n## The result\n\n${result}\n` : ""}${
+    quote ? `\n> ${quote.text}\n>\n> ${quote.name}, ${quote.role}\n` : ""
+  }`;
+}

@@ -25,7 +25,8 @@ src/
   app/          routes, sitemap, robots, 404
   components/   layout, ui, home, case-study, contact
   data/         site.ts and projects.ts, all the content
-  lib/          metadata, form validation and submit, small helpers
+  lib/          metadata, structured data, Markdown, form handling
+scripts/        post-build steps
 public/         images, resume.pdf, .htaccess
 ```
 
@@ -39,7 +40,7 @@ public/         images, resume.pdf, .htaccess
 | Photos and screenshots | `public/images/` |
 | Resume | `public/resume.pdf` |
 
-To replace an image, keep the same file name. The build does not resize images, so export them at these sizes and compress them first (aim for under 200 KB):
+To replace an image, keep the same file name. The build creates smaller WebP versions of each JPEG, so export the originals at these sizes:
 
 | File | Size |
 | --- | --- |
@@ -68,7 +69,18 @@ The card links to the live site.
 
 ### Add a case study
 
-Give the project a `caseStudy` object, using Applied Instruments as the template. The next build creates `/work/new-client/`, adds it to the sitemap and points the card at it. `result` and `quote` are optional. TypeScript flags any other missing field.
+Give the project a `caseStudy` object, using Applied Instruments as the template. The next build creates `/work/new-client/`, adds it to the sitemap and points the card at it. `result` and `quote` are optional. Set `updated` to the date you last changed it. TypeScript flags any other missing field.
+
+## Search and AI visibility
+
+The build writes these from the same data files, so they stay in step with the pages:
+
+- `/llms.txt`, a short site summary for AI tools
+- `index.md` next to each page, a Markdown version of it
+- `sitemap.xml`, dated from `updated` in `site.ts` and in each case study. Change those dates when you change the content.
+- JSON-LD for the person, business, services and case studies
+
+`robots.txt` allows search and AI answers (`Content-Signal: search=yes, ai-input=yes`) and states no preference on AI training. Edit it in `src/app/robots.txt/route.ts`.
 
 ## Set up the contact form
 
@@ -104,4 +116,5 @@ In hPanel, Git deployment must point at `deploy`, not `main`. `main` holds only 
 - redirects `http` and `www` to `https://johnmacaday.com`
 - gives pages clean URLs with a trailing slash, such as `/contact/`
 - shows `404.html` for missing pages
+- serves `index.md` to clients that ask for `text/markdown`, and links to it and `llms.txt` in a `Link` header
 - sets long caching for the hashed files in `_next/static`

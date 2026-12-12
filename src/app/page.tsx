@@ -6,9 +6,10 @@ import { ProofStrip } from "@/components/home/ProofStrip";
 import { Services } from "@/components/home/Services";
 import { Work } from "@/components/home/Work";
 import { PageShell } from "@/components/layout/PageShell";
-import { PersonJsonLd } from "@/components/PersonJsonLd";
+import { JsonLd } from "@/components/JsonLd";
 import { homeNavLinks, site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
+import { homeStructuredData } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   description: site.description,
@@ -18,7 +19,7 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <PageShell links={homeNavLinks}>
-      <PersonJsonLd />
+      <JsonLd data={homeStructuredData} />
       <Hero />
       <ProofStrip />
       <Services />
