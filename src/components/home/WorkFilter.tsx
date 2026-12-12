@@ -68,6 +68,7 @@ export function WorkFilter({ heading, filters, items }: WorkFilterProps) {
         {visible.map((item) => (
           <li
             key={item.slug}
+            className="@container lg:last:odd:col-span-2"
             style={{ viewTransitionName: `project-${item.slug}` }}
           >
             {item.card}

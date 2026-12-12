@@ -10,7 +10,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const { slug, title, description, tags, image, url, caseStudy } = project;
 
   return (
-    <article className="group relative h-full overflow-hidden rounded-card border border-line-card bg-card transition-colors duration-200 hover:border-line-strong">
+    <article className="group relative h-full overflow-hidden rounded-card border border-line-card bg-card transition-colors duration-200 hover:border-line-strong @4xl:grid @4xl:grid-cols-2 @4xl:items-center">
       <div className="overflow-hidden">
         <Image
           src={image.src}
