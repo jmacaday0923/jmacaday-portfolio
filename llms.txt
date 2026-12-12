@@ -1,0 +1,34 @@
+# John Macaday
+
+> John Macaday is a freelance WordPress developer based in Quezon City, Philippines. Web developer with 7+ years of building, fixing and speeding up WordPress sites. Design, code, technical SEO and automations from one person.
+
+I'm John, a web developer with 7+ years of building, fixing and speeding up WordPress sites for businesses and schools in New Zealand, Australia, the USA and Ireland. You get the design, the code, the SEO and the automations behind it, from one person.
+
+## Pages
+
+- [Home](https://johnmacaday.com/index.md): services, selected work, process and background
+- [Start a project](https://johnmacaday.com/contact/index.md): how to get in touch and what happens next
+
+## Services
+
+- **WordPress builds**: New sites and full rebuilds, from your Figma file or from scratch. Moving off Wix, GoDaddy or Squarespace too. (Elementor Pro · Divi · ACF · Figma to WP)
+- **Custom features**: When a plugin won't cut it: custom post types, live filters, custom plugins and WooCommerce stores built around how you sell. (PHP · JavaScript · MySQL · WooCommerce)
+- **Technical SEO & speed**: Full crawl audits, fixed indexing issues, schema markup and lighter pages, so Google finds you and visitors stay. (Screaming Frog · GA4 · Search Console · Rank Math)
+- **Automations**: Forms that land in your CRM, follow-up emails and texts that send themselves, and fewer jobs done by hand. (Zapier · HubSpot · Mailchimp · Python)
+
+## Work
+
+- [Applied Instruments](https://johnmacaday.com/work/applied-instruments/index.md): I built the whole site. Its live product filter combines categories and tags on a custom product type, so buyers narrow the catalogue in a few clicks.
+- [HazardCo](https://hazardco.com/nz/): Helped turn a NZ-only site into a multisite that launched Australia while protecting rankings. Built the GA4 and Salesforce link behind free-trial signups, and fixed the issues a full crawl audit found.
+- [Rangitoto College](https://www.rangitoto.school.nz/): New Zealand's largest secondary school. Homepage blocks built with ACF, custom post types, and a feed that fills the monthly Mailchimp newsletter on its own. Staff just hit send.
+- [Kinsley Group](https://kinsleygroup.com/): A full redesign I designed and built on my own in Elementor Pro: new look, new structure, and global styles that keep every page consistent as the site grows.
+- [DT Construction Consultants](https://www.dtconstructionconsultants.com/): Designed and built in Squarespace for a construction management consultant in the Bahamas. One page covers the services, past projects and client testimonials, with a clear way to get in touch.
+
+## Contact
+
+- Project form: https://johnmacaday.com/contact/
+- Email: info@johnmacaday.com
+- Location: Quezon City, Philippines
+- Hours: 10 AM to 7 PM AEST, US overlap on request
+- GitHub: https://github.com/jmacaday0923
+- Resume: https://johnmacaday.com/resume.pdf
