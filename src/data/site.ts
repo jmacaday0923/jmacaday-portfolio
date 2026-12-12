@@ -30,10 +30,8 @@ export const site = {
   address: { locality: "Quezon City", country: "PH" },
   hours: "10 AM to 7 PM AEST, US overlap on request",
 
-  // TODO: replace with the real address
-  email: "[YOUR EMAIL]",
+  email: "johnelsman.macaday@gmail.com",
   githubUrl: "https://github.com/jmacaday0923",
-  // TODO: replace public/resume.pdf with the real file
   resumeUrl: "/resume.pdf",
 };
 
