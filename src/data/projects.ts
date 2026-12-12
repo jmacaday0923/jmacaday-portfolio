@@ -40,7 +40,7 @@ export const projectFilters: { id: ProjectFilter; label: string }[] = [
   { id: "seo", label: "SEO & automation" },
 ];
 
-// TODO: replace the placeholder screenshots in public/images
+// TODO: replace applied-filter.jpg and applied-product.jpg in public/images
 export const projects: Project[] = [
   {
     slug: "applied-instruments",
