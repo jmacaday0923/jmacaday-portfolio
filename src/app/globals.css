@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0d0e0c;
+  --color-alt: #111210;
+  --color-card: #161714;
+  --color-raised: #1d1e1b;
+
+  --color-line: #22231f;
+  --color-line-card: #2b2c28;
+  --color-line-strong: #3a3b36;
+
+  --color-fg: #f3f2ec;
+  --color-secondary: #b9b9b1;
+  --color-muted: #a6a69e;
+  --color-faint: #8a8a82;
+
+  --color-accent: #6aa8ff;
+  --color-accent-hover: #a6cbff;
+  --color-accent-ink: #16233a;
+  --color-danger: #ff9b8f;
+
+  --radius-card: 24px;
+  --radius-band: 32px;
+
+  --text-hero: clamp(44px, 5.4vw, 72px);
+  --text-hero--line-height: 1.04;
+  --text-title: clamp(38px, 4.6vw, 60px);
+  --text-title--line-height: 1.06;
+  --text-section: clamp(30px, 3.5vw, 46px);
+  --text-section--line-height: 1.1;
+
+  --tracking-display: -0.03em;
+  --tracking-label: 0.1em;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-canvas);
+  }
+
+  body {
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-canvas);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@utility reveal {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 180px;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
