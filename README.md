@@ -39,14 +39,12 @@ public/         images, resume.pdf, .htaccess
 | Photos and screenshots | `public/images/` |
 | Resume | `public/resume.pdf` |
 
-Search the `src/data` folder for `TODO` to find placeholders. Placeholder text is in `[SQUARE BRACKETS]`.
-
 To replace an image, keep the same file name. The build does not resize images, so export them at these sizes and compress them first (aim for under 200 KB):
 
 | File | Size |
 | --- | --- |
 | `portrait.jpg` | 960 × 1200 |
-| `applied-instruments.jpg`, `hazardco.jpg`, `rangitoto.jpg`, `kinsley.jpg` | 1600 × 1000 |
+| `applied-instruments.jpg`, `hazardco.jpg`, `rangitoto.jpg`, `kinsley.jpg`, `dt-construction.jpg` | 1600 × 1000 |
 | `applied-cover.jpg` (wide case study image) | 1920 × 960 |
 | `applied-filter.jpg`, `applied-product.jpg` | 1600 × 1200 |
 
@@ -70,7 +68,7 @@ The card links to the live site.
 
 ### Add a case study
 
-Give the project a `caseStudy` object, using Applied Instruments as the template. The next build creates `/work/new-client/`, adds it to the sitemap and points the card at it. TypeScript flags any missing field.
+Give the project a `caseStudy` object, using Applied Instruments as the template. The next build creates `/work/new-client/`, adds it to the sitemap and points the card at it. `result` and `quote` are optional. TypeScript flags any other missing field.
 
 ## Set up the contact form
 

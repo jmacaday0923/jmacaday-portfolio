@@ -15,6 +15,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { caseStudies, getCaseStudy } from "@/data/projects";
 import { cta } from "@/data/site";
+import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
@@ -45,7 +46,8 @@ export default async function CaseStudyPage({
   if (!project) notFound();
 
   const { title, caseStudy } = project;
-  const { cover, feature, gallery, quote, closing } = caseStudy;
+  const { cover, feature, gallery, result, quote, closing } = caseStudy;
+  const hasOutcome = Boolean(result || quote);
 
   return (
     <PageShell>
@@ -111,17 +113,20 @@ export default async function CaseStudyPage({
       </Section>
 
       <Section compact>
-        <div className="grid gap-12 md:grid-cols-2 md:gap-14">
-          <TextBlock
-            id="result-title"
-            title="The result"
-            text={caseStudy.result}
-          />
-          <ClientQuote {...quote} />
-        </div>
+        {hasOutcome && (
+          <div className="grid gap-12 md:grid-cols-2 md:gap-14">
+            {result && (
+              <TextBlock id="result-title" title="The result" text={result} />
+            )}
+            {quote && <ClientQuote {...quote} />}
+          </div>
+        )}
         <section
           aria-labelledby="closing-title"
-          className="mt-18 flex flex-col items-start gap-8 border-t border-line-card pt-12 md:mt-24 lg:flex-row lg:items-center lg:justify-between"
+          className={cn(
+            "flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between",
+            hasOutcome && "mt-18 border-t border-line-card pt-12 md:mt-24",
+          )}
         >
           <div>
             <p className="font-mono text-[13px] tracking-label text-faint uppercase">

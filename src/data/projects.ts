@@ -16,8 +16,8 @@ export type CaseStudy = {
   built: string;
   feature: { label: string; title: string; steps: Step[] };
   gallery: ProjectImage[];
-  result: string;
-  quote: { text: string; name: string; role: string };
+  result?: string;
+  quote?: { text: string; name: string; role: string };
   closing: { label: string; title: string };
 };
 
@@ -98,15 +98,6 @@ export const projects: Project[] = [
           alt: "Applied Instruments product page with a summary, tags and manual downloads",
         },
       ],
-      // TODO: write the result
-      result:
-        "[THE OUTCOME IN ONE OR TWO LINES, E.G. WHAT THE CLIENT SAID OR A NUMBER THAT IMPROVED]",
-      // TODO: add the client quote
-      quote: {
-        text: "[CLIENT QUOTE ABOUT WORKING WITH YOU]",
-        name: "[NAME]",
-        role: "[ROLE] at Applied Instruments",
-      },
       closing: {
         label: "Need something like this?",
         title: "Let's talk about your catalogue.",

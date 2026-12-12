@@ -1,6 +1,8 @@
 import type { CaseStudy } from "@/data/projects";
 
-export function ClientQuote({ text, name, role }: CaseStudy["quote"]) {
+type ClientQuoteProps = NonNullable<CaseStudy["quote"]>;
+
+export function ClientQuote({ text, name, role }: ClientQuoteProps) {
   return (
     <figure className="rounded-card border border-line-card bg-card p-8">
       <blockquote className="font-display text-[22px] leading-snug font-medium tracking-tight">
