@@ -40,7 +40,7 @@ export const projectFilters: { id: ProjectFilter; label: string }[] = [
   { id: "seo", label: "SEO & automation" },
 ];
 
-// TODO: replace applied-filter.jpg and applied-product.jpg in public/images
+// TODO: replace applied-product.jpg in public/images
 export const projects: Project[] = [
   {
     slug: "applied-instruments",
@@ -65,7 +65,7 @@ export const projects: Project[] = [
       market: "New Zealand",
       cover: {
         src: "/images/applied-cover.jpg",
-        alt: "Applied Instruments homepage",
+        alt: "Applied Instruments product range with its filter sidebar",
       },
       // TODO: write the brief
       brief:
@@ -93,7 +93,7 @@ export const projects: Project[] = [
       gallery: [
         {
           src: "/images/applied-filter.jpg",
-          alt: "Applied Instruments product filter with options selected",
+          alt: "Close-up of the product filter, with keyword search and categories",
         },
         {
           src: "/images/applied-product.jpg",
