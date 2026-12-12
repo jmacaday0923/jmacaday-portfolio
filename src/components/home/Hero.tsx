@@ -34,10 +34,10 @@ export function Hero() {
           loading="eager"
           className="aspect-4/5 w-full rounded-card bg-raised object-cover"
         />
-        <p className="absolute top-7 -right-4 rounded-full bg-accent px-4 py-2 font-mono text-xs leading-[18px] font-medium text-canvas">
+        <p className="absolute -top-4 -right-4 rounded-full bg-accent px-4 py-2 font-mono text-xs leading-[18px] font-medium text-canvas lg:top-7">
           {hero.locationBadge}
         </p>
-        <div className="absolute bottom-8 -left-4 rounded-2xl border border-line-card bg-card px-5 py-4 shadow-2xl shadow-black/50 lg:-left-8">
+        <div className="absolute -bottom-6 -left-4 rounded-2xl border border-line-card bg-card px-5 py-4 shadow-2xl shadow-black/50 lg:bottom-8 lg:-left-8">
           <p className="font-mono text-xs tracking-label text-accent uppercase">
             {hero.nowBuilding.label}
           </p>
