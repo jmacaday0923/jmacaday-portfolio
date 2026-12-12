@@ -3,21 +3,26 @@ import { SectionLabel } from "./SectionLabel";
 
 type SectionHeadingProps = {
   id: string;
+  label: string;
   title: string;
-  label?: string;
+  size?: "default" | "small";
   className?: string;
 };
 
 export function SectionHeading({
   id,
-  title,
   label,
+  title,
+  size = "default",
   className,
 }: SectionHeadingProps) {
   return (
     <div className={cn("space-y-4", className)}>
-      {label && <SectionLabel>{label}</SectionLabel>}
-      <h2 id={id} className="text-section">
+      <SectionLabel>{label}</SectionLabel>
+      <h2
+        id={id}
+        className={cn("text-section", size === "small" && "lg:text-[40px]")}
+      >
         {title}
       </h2>
     </div>

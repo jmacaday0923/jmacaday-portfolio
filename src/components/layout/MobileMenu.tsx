@@ -5,7 +5,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import type { NavLink } from "@/data/site";
 
-type MobileMenuProps = { links: NavLink[]; cta: NavLink };
+type MobileMenuProps = { links: NavLink[]; cta?: NavLink };
 
 export function MobileMenu({ links, cta }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
@@ -33,9 +33,9 @@ export function MobileMenu({ links, cta }: MobileMenuProps) {
         id="mobile-menu"
         aria-label="Main"
         hidden={!open}
-        className="absolute inset-x-8 top-full rounded-card border border-line-card bg-raised p-6"
+        className="absolute inset-x-8 top-full mt-3 rounded-card border border-line-card bg-raised p-6"
       >
-        <ul className="mb-6 divide-y divide-line-card">
+        <ul className="divide-y divide-line-card">
           {links.map((link) => (
             <li key={link.href}>
               <Link
@@ -48,9 +48,11 @@ export function MobileMenu({ links, cta }: MobileMenuProps) {
             </li>
           ))}
         </ul>
-        <Button href={cta.href} onClick={close} className="w-full">
-          {cta.label}
-        </Button>
+        {cta && (
+          <Button href={cta.href} onClick={close} className="mt-6 w-full">
+            {cta.label}
+          </Button>
+        )}
       </nav>
     </div>
   );

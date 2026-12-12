@@ -7,7 +7,7 @@ export function ProjectMeta({ project }: { project: CaseStudyProject }) {
   const domain = new URL(url).hostname.replace(/^www\./, "");
 
   return (
-    <dl className="grid gap-x-6 gap-y-7 border-t border-line-strong pt-8 sm:grid-cols-2 lg:grid-cols-4">
+    <dl className="grid gap-x-6 gap-y-7 border-t border-line-card pt-8 sm:grid-cols-2 lg:grid-cols-4">
       <MetaItem term="My role">{caseStudy.role}</MetaItem>
       <MetaItem term="Stack">{caseStudy.stack}</MetaItem>
       <MetaItem term="Market">{caseStudy.market}</MetaItem>

@@ -14,7 +14,7 @@ export type CaseStudy = {
   brief: string;
   built: string;
   feature: { label: string; title: string; steps: Step[] };
-  gallery: (ProjectImage & { caption: string })[];
+  gallery: ProjectImage[];
   result: string;
   quote: { text: string; name: string; role: string };
   closing: { label: string; title: string };
@@ -64,7 +64,7 @@ export const projects: Project[] = [
       market: "New Zealand",
       // TODO: write the brief
       brief:
-        "[Placeholder] What Applied Instruments needed, what wasn't working before, and what a good outcome looked like.",
+        "[ONE OR TWO LINES ON WHAT APPLIED INSTRUMENTS NEEDED AND WHY THE OLD SITE FELL SHORT]",
       built:
         "The full WordPress site, from page templates to the product catalogue. Products live in their own custom post type, so the team adds and edits instruments the same way they edit any page.",
       feature: {
@@ -73,11 +73,11 @@ export const projects: Project[] = [
         steps: [
           {
             title: "Products as their own type",
-            text: "Every instrument is an entry in a custom post type, kept apart from regular pages and posts.",
+            text: "Every instrument is a custom post type entry, kept apart from pages and posts and easy for staff to manage.",
           },
           {
             title: "Categories and tags",
-            text: "Each product carries both, so buyers can start broad and then get specific.",
+            text: "Each product is described by a category and a set of tags, so one instrument can be found from more than one direction.",
           },
           {
             title: "One combined filter",
@@ -89,22 +89,20 @@ export const projects: Project[] = [
         {
           src: "/images/applied-filter.jpg",
           alt: "Applied Instruments product filter with options selected",
-          caption: "Filter close-up",
         },
         {
           src: "/images/applied-product.jpg",
           alt: "Applied Instruments single product page",
-          caption: "Product page",
         },
       ],
       // TODO: write the result
       result:
-        "[Placeholder] What changed after launch: enquiries, time saved for the team, speed or rankings.",
+        "[THE OUTCOME IN ONE OR TWO LINES, E.G. WHAT THE CLIENT SAID OR A NUMBER THAT IMPROVED]",
       // TODO: add the client quote
       quote: {
-        text: "[Placeholder] One or two sentences from the client about working together.",
-        name: "Client name",
-        role: "Role, Applied Instruments",
+        text: "[CLIENT QUOTE ABOUT WORKING WITH YOU]",
+        name: "[NAME]",
+        role: "[ROLE] at Applied Instruments",
       },
       closing: {
         label: "Need something like this?",

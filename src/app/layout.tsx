@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { Footer } from "@/components/layout/Footer";
-import { Nav } from "@/components/layout/Nav";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -44,15 +42,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only rounded-full bg-accent px-7 py-[11px] font-medium text-canvas focus:not-sr-only focus:absolute focus:top-5 focus:left-8 focus:z-30 focus:px-7 focus:py-[11px]"
+          className="sr-only rounded-full bg-accent font-semibold text-canvas focus:not-sr-only focus:absolute focus:top-4 focus:left-8 focus:z-30 focus:px-7 focus:py-[11px]"
         >
           Skip to content
         </a>
-        <Nav />
-        <main id="main" tabIndex={-1} className="outline-none">
-          {children}
-        </main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

@@ -5,8 +5,9 @@ import { Process } from "@/components/home/Process";
 import { ProofStrip } from "@/components/home/ProofStrip";
 import { Services } from "@/components/home/Services";
 import { Work } from "@/components/home/Work";
+import { PageShell } from "@/components/layout/PageShell";
 import { PersonJsonLd } from "@/components/PersonJsonLd";
-import { site } from "@/data/site";
+import { homeNavLinks, site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -16,7 +17,7 @@ export const metadata = pageMetadata({
 
 export default function HomePage() {
   return (
-    <>
+    <PageShell links={homeNavLinks}>
       <PersonJsonLd />
       <Hero />
       <ProofStrip />
@@ -25,6 +26,6 @@ export default function HomePage() {
       <Process />
       <About />
       <CtaBand />
-    </>
+    </PageShell>
   );
 }

@@ -10,7 +10,7 @@ type ButtonProps = { variant?: ButtonVariant } & (
 );
 
 const base =
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-[28px] py-[11px] text-[16px] leading-[22px] font-medium whitespace-nowrap transition-colors duration-200";
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-[28px] py-[11px] text-[16px] leading-[22px] font-semibold whitespace-nowrap transition-colors duration-200";
 
 const variants: Record<ButtonVariant, string> = {
   primary:

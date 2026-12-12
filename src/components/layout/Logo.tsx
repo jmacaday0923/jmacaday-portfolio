@@ -5,7 +5,7 @@ export function Logo() {
   return (
     <Link
       href="/"
-      className="flex items-center gap-3 font-display text-lg font-semibold tracking-tight"
+      className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight"
     >
       <span aria-hidden className="size-3 rounded-[3px] bg-accent" />
       {site.name}

@@ -1,8 +1,8 @@
 import {
+  CodeXml,
   Gauge,
-  LayoutTemplate,
-  Puzzle,
-  Workflow,
+  PanelsTopLeft,
+  Route,
   type LucideIcon,
 } from "lucide-react";
 
@@ -31,7 +31,7 @@ export const site = {
   hours: "10 AM to 7 PM AEST, US overlap on request",
 
   // TODO: replace with real details
-  email: "your-email@example.com",
+  email: "[YOUR EMAIL]",
   githubUrl: "https://github.com/your-username",
   // TODO: replace public/resume.pdf with the real file
   resumeUrl: "/resume.pdf",
@@ -39,12 +39,16 @@ export const site = {
 
 export const cta = { label: "Start a project", href: "/contact" };
 
-export const navLinks: NavLink[] = [
+export const homeNavLinks: NavLink[] = [
   { label: "Work", href: "/#work" },
   { label: "Services", href: "/#services" },
   { label: "Process", href: "/#process" },
   { label: "About", href: "/#about" },
 ];
+
+export const innerNavLinks = homeNavLinks.filter(
+  ({ label }) => label !== "Process",
+);
 
 export const hero = {
   status: "Available for new projects",
@@ -78,13 +82,13 @@ export const services = {
   note: "No hand-offs between a designer, a developer and an SEO person. I scope it, build it and keep it running.",
   items: [
     {
-      icon: LayoutTemplate,
+      icon: PanelsTopLeft,
       title: "WordPress builds",
       text: "New sites and full rebuilds, from your Figma file or from scratch. Moving off Wix, GoDaddy or Squarespace too.",
       tools: "Elementor Pro · Divi · ACF · Figma to WP",
     },
     {
-      icon: Puzzle,
+      icon: CodeXml,
       title: "Custom features",
       text: "When a plugin won't cut it: custom post types, live filters, custom plugins and WooCommerce stores built around how you sell.",
       tools: "PHP · JavaScript · MySQL · WooCommerce",
@@ -96,7 +100,7 @@ export const services = {
       tools: "Screaming Frog · GA4 · Search Console · Rank Math",
     },
     {
-      icon: Workflow,
+      icon: Route,
       title: "Automations",
       text: "Forms that land in your CRM, follow-up emails and texts that send themselves, and fewer jobs done by hand.",
       tools: "Zapier · HubSpot · Mailchimp · Python",

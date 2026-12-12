@@ -69,10 +69,11 @@ export function ContactForm({
       onChange={clearError}
       className="space-y-6"
     >
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2 sm:gap-4">
         <TextField
           name="name"
-          label="Name"
+          label="Your name"
+          placeholder="Jane Smith"
           autoComplete="name"
           error={errors.name}
         />
@@ -80,6 +81,7 @@ export function ContactForm({
           name="email"
           label="Email"
           type="email"
+          placeholder="jane@company.com"
           autoComplete="email"
           error={errors.email}
         />
@@ -87,22 +89,28 @@ export function ContactForm({
       <TextField
         name="website"
         label="Current website"
+        hint="(if you have one)"
         optional
         inputMode="url"
         autoComplete="url"
         autoCapitalize="none"
-        placeholder="example.com"
+        placeholder="https://"
         error={errors.website}
       />
-      <ChipGroup name="needs" legend="What do you need?" options={needs} />
-      <div className="grid gap-6 sm:grid-cols-2">
-        <SelectField name="budget" label="Budget" options={budgets} />
+      <ChipGroup
+        name="needs"
+        legend="What do you need?"
+        hint="Pick any"
+        options={needs}
+      />
+      <div className="grid gap-6 sm:grid-cols-2 sm:gap-4">
+        <SelectField name="budget" label="Budget (USD)" options={budgets} />
         <SelectField name="timeline" label="Timeline" options={timelines} />
       </div>
       <TextAreaField
         name="message"
-        label="Message"
-        placeholder="What should the site do, and what isn't working today?"
+        label="Tell me a bit more"
+        placeholder="What's the site for, what's not working today, and what would success look like?"
         error={errors.message}
       />
       <div aria-hidden className="absolute left-[-9999px]">
@@ -120,7 +128,7 @@ export function ContactForm({
         )}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-[15px] text-muted">Your details stay between us.</p>
+        <p className="text-sm text-faint">Your details stay between us.</p>
         <Button type="submit" aria-disabled={sending}>
           {sending ? "Sending…" : "Send message"}
         </Button>

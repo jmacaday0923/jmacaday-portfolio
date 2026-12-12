@@ -1,4 +1,5 @@
 import type { Step } from "@/data/site";
+import { stepNumber } from "@/lib/step-number";
 
 export function FeatureSteps({ steps }: { steps: Step[] }) {
   return (
@@ -10,14 +11,12 @@ export function FeatureSteps({ steps }: { steps: Step[] }) {
         >
           <span
             aria-hidden
-            className="flex size-9 items-center justify-center rounded-full border border-line-strong font-mono text-sm text-accent"
+            className="flex size-10 items-center justify-center rounded-xl bg-accent font-mono text-[13px] font-medium text-canvas"
           >
-            {index + 1}
+            {stepNumber(index)}
           </span>
-          <h3 className="mt-6 text-[22px] leading-tight tracking-tight">
-            {step.title}
-          </h3>
-          <p className="mt-3 text-secondary">{step.text}</p>
+          <h3 className="mt-4 text-[22px] leading-tight">{step.title}</h3>
+          <p className="mt-4 text-[15px] text-secondary">{step.text}</p>
         </li>
       ))}
     </ol>

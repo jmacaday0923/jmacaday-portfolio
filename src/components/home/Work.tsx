@@ -8,13 +8,14 @@ import { WorkFilter } from "./WorkFilter";
 export function Work() {
   return (
     <Section id="work" labelledBy="work-title" alt>
-      <SectionHeading
-        id="work-title"
-        label={work.label}
-        title={work.title}
-        className="reveal mb-9"
-      />
       <WorkFilter
+        heading={
+          <SectionHeading
+            id="work-title"
+            label={work.label}
+            title={work.title}
+          />
+        }
         filters={projectFilters}
         items={projects.map((project) => ({
           slug: project.slug,

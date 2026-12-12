@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { ClientQuote } from "@/components/case-study/ClientQuote";
 import { FeatureSteps } from "@/components/case-study/FeatureSteps";
 import { ProjectMeta } from "@/components/case-study/ProjectMeta";
+import { TextBlock } from "@/components/case-study/TextBlock";
+import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -46,19 +48,19 @@ export default async function CaseStudyPage({
   const { feature, gallery, quote, closing } = caseStudy;
 
   return (
-    <article>
-      <Container className="pt-8 pb-18 md:pt-12 md:pb-28">
+    <PageShell>
+      <Container className="pt-10 pb-18 md:pt-16 md:pb-24">
         <Link
           href="/#work"
-          className="inline-flex items-center gap-2 py-2 text-secondary transition-colors hover:text-fg"
+          className="inline-flex items-center gap-1.5 py-1.5 text-[15px] font-medium text-accent transition-colors hover:text-accent-hover"
         >
-          <ArrowLeft aria-hidden size={18} />
+          <ArrowLeft aria-hidden size={16} />
           All work
         </Link>
-        <header className="mt-9 mb-14 max-w-[900px] space-y-5">
+        <header className="mt-5 mb-10">
           <SectionLabel>Case study · {title}</SectionLabel>
-          <h1 className="text-title">{caseStudy.title}</h1>
-          <p className="max-w-[720px] text-lg text-secondary">
+          <h1 className="mt-5 max-w-[760px] text-title">{caseStudy.title}</h1>
+          <p className="mt-6 max-w-[710px] text-lead text-secondary">
             {caseStudy.intro}
           </p>
         </header>
@@ -69,80 +71,77 @@ export default async function CaseStudyPage({
           width={1600}
           height={1000}
           loading="eager"
-          className="mt-14 aspect-16/8 w-full rounded-card border border-line-card object-cover"
+          className="mt-14 aspect-16/8 w-full rounded-card bg-raised object-cover"
         />
-        <div className="reveal mt-18 grid gap-12 md:mt-24 md:grid-cols-2 lg:gap-20">
-          <section aria-labelledby="brief-title">
-            <h2 id="brief-title" className="text-[32px] leading-tight">
-              The brief
-            </h2>
-            <p className="mt-4 text-lg text-secondary">{caseStudy.brief}</p>
-          </section>
-          <section aria-labelledby="built-title">
-            <h2 id="built-title" className="text-[32px] leading-tight">
-              What I built
-            </h2>
-            <p className="mt-4 text-lg text-secondary">{caseStudy.built}</p>
-          </section>
+        <div className="reveal mt-18 grid gap-12 md:mt-24 md:grid-cols-2 md:gap-14">
+          <TextBlock
+            id="brief-title"
+            title="The brief"
+            text={caseStudy.brief}
+          />
+          <TextBlock
+            id="built-title"
+            title="What I built"
+            text={caseStudy.built}
+          />
         </div>
       </Container>
 
-      <Section labelledBy="feature-title" alt>
+      <Section labelledBy="feature-title" alt compact>
         <SectionHeading
           id="feature-title"
           label={feature.label}
           title={feature.title}
-          className="reveal mb-12"
+          size="small"
+          className="reveal mb-9"
         />
         <FeatureSteps steps={feature.steps} />
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
           {gallery.map((item) => (
-            <figure key={item.src} className="reveal">
-              <Image
-                src={item.src}
-                alt={item.alt}
-                width={1600}
-                height={1000}
-                className="aspect-16/10 w-full rounded-card border border-line-card object-cover"
-              />
-              <figcaption className="mt-3.5 text-[15px] text-muted">
-                {item.caption}
-              </figcaption>
-            </figure>
+            <Image
+              key={item.src}
+              src={item.src}
+              alt={item.alt}
+              width={1600}
+              height={1200}
+              className="reveal aspect-4/3 w-full rounded-[20px] bg-raised object-cover"
+            />
           ))}
         </div>
       </Section>
 
-      <Section
-        labelledBy="result-title"
-        className="grid items-center gap-12 md:grid-cols-2 lg:gap-20"
-      >
-        <div className="reveal">
-          <h2 id="result-title" className="text-section">
-            The result
-          </h2>
-          <p className="mt-5 text-lg text-secondary">{caseStudy.result}</p>
+      <Section compact>
+        <div className="grid gap-12 md:grid-cols-2 md:gap-14">
+          <TextBlock
+            id="result-title"
+            title="The result"
+            text={caseStudy.result}
+          />
+          <ClientQuote {...quote} />
         </div>
-        <ClientQuote {...quote} />
+        <section
+          aria-labelledby="closing-title"
+          className="mt-18 flex flex-col items-start gap-8 border-t border-line-card pt-12 md:mt-24 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <div>
+            <p className="font-mono text-[13px] tracking-label text-faint uppercase">
+              {closing.label}
+            </p>
+            <h2
+              id="closing-title"
+              className="mt-2 text-[32px] leading-tight font-semibold"
+            >
+              {closing.title}
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button href="/#work" variant="secondary">
+              More work
+            </Button>
+            <Button href={cta.href}>{cta.label}</Button>
+          </div>
+        </section>
       </Section>
-
-      <Section
-        labelledBy="closing-title"
-        alt
-        className="flex flex-col items-start gap-9 lg:flex-row lg:items-center lg:justify-between"
-      >
-        <SectionHeading
-          id="closing-title"
-          label={closing.label}
-          title={closing.title}
-        />
-        <div className="flex flex-wrap gap-3">
-          <Button href="/#work" variant="secondary">
-            More work
-          </Button>
-          <Button href={cta.href}>{cta.label}</Button>
-        </div>
-      </Section>
-    </article>
+    </PageShell>
   );
 }

@@ -1,29 +1,37 @@
 import { Container } from "@/components/ui/Container";
 import { site } from "@/data/site";
 
+const emailLink = { label: site.email, href: `mailto:${site.email}` };
+
 const links = [
-  { label: "Email", href: `mailto:${site.email}` },
   { label: "GitHub", href: site.githubUrl, newTab: true },
   { label: "Resume (PDF)", href: site.resumeUrl, newTab: true },
 ];
 
-export function Footer() {
+export function Footer({ showEmail }: { showEmail: boolean }) {
+  const visibleLinks = showEmail ? [emailLink, ...links] : links;
+
   return (
     <footer className="mt-auto border-t border-line">
-      <Container className="flex flex-col gap-5 py-10 text-[15px] text-muted md:flex-row md:items-center md:justify-between">
+      <Container className="flex flex-col gap-5 py-9 text-sm text-faint md:flex-row md:items-center md:justify-between">
         <p>
           © 2026 {site.name} · {site.location}
         </p>
-        <ul className="flex flex-wrap gap-x-7 gap-y-2">
-          {links.map(({ label, href, newTab }) => (
-            <li key={label}>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {visibleLinks.map((link) => (
+            <li key={link.label}>
               <a
-                href={href}
-                {...(newTab && { target: "_blank", rel: "noopener" })}
-                className="py-1.5 transition-colors hover:text-fg"
+                href={link.href}
+                {...("newTab" in link && {
+                  target: "_blank",
+                  rel: "noopener",
+                })}
+                className="py-1.5 text-secondary transition-colors hover:text-fg"
               >
-                {label}
-                {newTab && <span className="sr-only"> (opens in a new tab)</span>}
+                {link.label}
+                {"newTab" in link && (
+                  <span className="sr-only"> (opens in a new tab)</span>
+                )}
               </a>
             </li>
           ))}

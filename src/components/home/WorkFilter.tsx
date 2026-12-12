@@ -8,11 +8,12 @@ import { cn } from "@/lib/cn";
 type FilterId = ProjectFilter | "all";
 
 type WorkFilterProps = {
+  heading: ReactNode;
   filters: { id: ProjectFilter; label: string }[];
   items: { slug: string; filters: ProjectFilter[]; card: ReactNode }[];
 };
 
-export function WorkFilter({ filters, items }: WorkFilterProps) {
+export function WorkFilter({ heading, filters, items }: WorkFilterProps) {
   const [active, setActive] = useState<FilterId>("all");
   const visible = items.filter(
     (item) => active === "all" || item.filters.includes(active),
@@ -35,27 +36,30 @@ export function WorkFilter({ filters, items }: WorkFilterProps) {
 
   return (
     <>
-      <div
-        role="group"
-        aria-label="Filter projects"
-        className="mb-10 flex flex-wrap gap-3"
-      >
-        {[{ id: "all" as const, label: "All" }, ...filters].map((filter) => (
-          <button
-            key={filter.id}
-            type="button"
-            aria-pressed={filter.id === active}
-            onClick={() => select(filter.id)}
-            className={cn(
-              "rounded-full px-[28px] py-[11px] text-[16px] leading-[22px] font-medium ring-1 transition-colors duration-200 ring-inset forced-colors:border",
-              filter.id === active
-                ? "bg-fg text-canvas ring-fg"
-                : "text-secondary ring-line-strong hover:text-fg hover:ring-fg",
-            )}
-          >
-            {filter.label}
-          </button>
-        ))}
+      <div className="reveal mb-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        {heading}
+        <div
+          role="group"
+          aria-label="Filter projects"
+          className="flex flex-wrap gap-2 lg:flex-nowrap"
+        >
+          {[{ id: "all" as const, label: "All" }, ...filters].map((filter) => (
+            <button
+              key={filter.id}
+              type="button"
+              aria-pressed={filter.id === active}
+              onClick={() => select(filter.id)}
+              className={cn(
+                "rounded-full px-5 py-[11px] text-sm leading-[22px] font-medium whitespace-nowrap ring-1 transition-colors duration-200 ring-inset forced-colors:border",
+                filter.id === active
+                  ? "bg-fg text-canvas ring-fg"
+                  : "ring-line-strong hover:ring-fg",
+              )}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
       </div>
       <p role="status" className="sr-only">
         {`Showing ${visible.length} of ${items.length} projects`}

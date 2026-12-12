@@ -6,6 +6,7 @@ type SectionProps = {
   children: ReactNode;
   id?: string;
   alt?: boolean;
+  compact?: boolean;
   labelledBy?: string;
   className?: string;
 };
@@ -14,6 +15,7 @@ export function Section({
   children,
   id,
   alt = false,
+  compact = false,
   labelledBy,
   className,
 }: SectionProps) {
@@ -21,7 +23,11 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("border-t border-line py-18 md:py-28", alt && "bg-alt")}
+      className={cn(
+        "border-t border-line py-18",
+        compact ? "md:py-24" : "md:py-28",
+        alt && "bg-alt",
+      )}
     >
       <Container className={className}>{children}</Container>
     </section>

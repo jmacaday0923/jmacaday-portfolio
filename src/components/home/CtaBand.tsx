@@ -5,9 +5,9 @@ import { cta, ctaBand } from "@/data/site";
 export function CtaBand() {
   return (
     <Section labelledBy="cta-title">
-      <div className="reveal flex flex-col items-start gap-9 rounded-band bg-accent px-7 py-12 text-canvas md:px-14 md:py-16 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+      <div className="reveal flex flex-col items-start gap-9 rounded-band bg-accent px-7 py-12 text-canvas md:px-14 md:py-18 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
         <div>
-          <h2 id="cta-title" className="text-section">
+          <h2 id="cta-title" className="max-w-[660px] text-band">
             {ctaBand.title}
           </h2>
           <p className="mt-4 text-lg text-accent-ink">{ctaBand.text}</p>
