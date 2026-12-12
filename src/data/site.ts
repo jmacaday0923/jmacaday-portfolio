@@ -30,7 +30,7 @@ export const site = {
   address: { locality: "Quezon City", country: "PH" },
   hours: "10 AM to 7 PM AEST, US overlap on request",
 
-  email: "johnelsman.macaday@gmail.com",
+  email: "info@johnmacaday.com",
   githubUrl: "https://github.com/jmacaday0923",
   resumeUrl: "/resume.pdf",
 };
