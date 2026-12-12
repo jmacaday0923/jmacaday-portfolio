@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   agentRules: false,
+  experimental: { agentUpgrade: false },
   turbopack: {
     rules: {
       "*.css": {
