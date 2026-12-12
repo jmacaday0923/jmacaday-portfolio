@@ -91,15 +91,11 @@ These values are built into the site, so run `npm run build` again after changin
 
 ## Deploy to Hostinger
 
-1. Fill in `.env.local`, then run `npm run build`.
-2. In hPanel, open **Files > File Manager** and go to `public_html`.
-3. Download a backup of the files. If the old site runs on WordPress, export its database too.
-4. Delete the old site's files, including its `.htaccess`. Keep `.well-known` if it exists.
-5. Upload everything **inside** `out/` to `public_html`, not the `out` folder itself. Zipping the contents and extracting them there is fastest. Include the hidden `.htaccess` file.
-6. Check that `johnmacaday.com`, `/contact/`, `/work/applied-instruments/` and a made-up address (for the 404 page) all load.
-7. Send yourself a test message through the form.
+Pushing to `main` deploys the site. GitHub Actions builds it and commits `out/` to the `deploy` branch, which Hostinger pulls into `public_html`.
 
-For later updates, delete the old `_next` folder, then upload the new `out/` contents over the rest.
+The build reads the form settings from repository variables, under **Settings > Secrets and variables > Actions > Variables**: `NEXT_PUBLIC_FORM_ENDPOINT` and, for Web3Forms, `NEXT_PUBLIC_FORM_ACCESS_KEY`.
+
+In hPanel, Git deployment must point at `deploy`, not `main`. `main` holds only source code, so the server would answer 403.
 
 ### What .htaccess does
 

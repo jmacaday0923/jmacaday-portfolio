@@ -1,0 +1,47 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_FORM_ENDPOINT: ${{ vars.NEXT_PUBLIC_FORM_ENDPOINT }}
+      NEXT_PUBLIC_FORM_ACCESS_KEY: ${{ vars.NEXT_PUBLIC_FORM_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check form settings
+        run: test -n "$NEXT_PUBLIC_FORM_ENDPOINT" || { echo "::error::Set the NEXT_PUBLIC_FORM_ENDPOINT repository variable."; exit 1; }
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+      - name: Publish out/ to the deploy branch
+        run: |
+          git fetch --depth=1 origin deploy
+          git worktree add ../site FETCH_HEAD
+          git -C ../site rm -rq .
+          cp -a out/. ../site/
+          cd ../site
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Build from ${GITHUB_SHA::7}"
+          git push origin HEAD:deploy
