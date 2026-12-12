@@ -74,7 +74,7 @@ Give the project a `caseStudy` object, using Applied Instruments as the template
 
 ## Set up the contact form
 
-The form posts JSON to any endpoint that accepts it. Copy `.env.example` to `.env.local` and fill in one of these:
+The form posts `FormData` to any endpoint that accepts it. Copy `.env.example` to `.env.local` and fill in one of these:
 
 **Web3Forms**
 

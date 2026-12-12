@@ -46,26 +46,23 @@ export async function sendEnquiry(data: FormData): Promise<boolean> {
   }
 
   const name = read(data, "name");
-  const payload = {
-    ...(accessKey && { access_key: accessKey }),
-    subject: `New project enquiry from ${name}`,
-    name,
-    email: read(data, "email"),
-    website: read(data, "website"),
-    needs: data.getAll("needs").join(", "),
-    budget: read(data, "budget"),
-    timeline: read(data, "timeline"),
-    message: read(data, "message"),
-  };
+  const body = new FormData();
+  if (accessKey) body.set("access_key", accessKey);
+  body.set("subject", `New project enquiry from ${name}`);
+  body.set("name", name);
+  body.set("email", read(data, "email"));
+  body.set("website", read(data, "website"));
+  body.set("needs", data.getAll("needs").join(", "));
+  body.set("budget", read(data, "budget"));
+  body.set("timeline", read(data, "timeline"));
+  body.set("message", read(data, "message"));
 
+  // FormData with no custom headers avoids a CORS preflight.
   try {
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
+      headers: { Accept: "application/json" },
+      body,
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     return response.ok;
