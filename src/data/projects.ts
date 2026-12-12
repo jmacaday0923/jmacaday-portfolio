@@ -40,7 +40,6 @@ export const projectFilters: { id: ProjectFilter; label: string }[] = [
   { id: "seo", label: "SEO & automation" },
 ];
 
-// TODO: replace applied-product.jpg in public/images
 export const projects: Project[] = [
   {
     slug: "applied-instruments",
@@ -97,7 +96,7 @@ export const projects: Project[] = [
         },
         {
           src: "/images/applied-product.jpg",
-          alt: "Applied Instruments single product page",
+          alt: "Applied Instruments product page with a summary, tags and manual downloads",
         },
       ],
       // TODO: write the result
