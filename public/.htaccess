@@ -3,7 +3,7 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Leave wp.johnmacaday.com and any other host alone
+  # Only apply these rules to the main domain
   RewriteCond %{HTTP_HOST} !^(www\.)?johnmacaday\.com$ [NC]
   RewriteRule ^ - [L]
 

@@ -93,12 +93,11 @@ These values are built into the site, so run `npm run build` again after changin
 
 1. Fill in `.env.local`, then run `npm run build`.
 2. In hPanel, open **Files > File Manager** and go to `public_html`.
-3. Download a backup of what is there now.
-4. Remove the old main-site files only. **Keep the folder that serves `wp.johnmacaday.com`** (check its path under **Domains > Subdomains**) and keep `.well-known` if it exists.
-5. If there is already an `.htaccess` in `public_html`, save a copy. The upload replaces it.
-6. Upload everything **inside** `out/` to `public_html`, not the `out` folder itself. Zipping the contents and extracting them there is fastest. Include the hidden `.htaccess` file.
-7. Check that `johnmacaday.com`, `/contact/`, `/work/applied-instruments/` and a made-up address (for the 404 page) all load, then check that `wp.johnmacaday.com` still works.
-8. Send yourself a test message through the form.
+3. Download a backup of the files. If the old site runs on WordPress, export its database too.
+4. Delete the old site's files, including its `.htaccess`. Keep `.well-known` if it exists.
+5. Upload everything **inside** `out/` to `public_html`, not the `out` folder itself. Zipping the contents and extracting them there is fastest. Include the hidden `.htaccess` file.
+6. Check that `johnmacaday.com`, `/contact/`, `/work/applied-instruments/` and a made-up address (for the 404 page) all load.
+7. Send yourself a test message through the form.
 
 For later updates, delete the old `_next` folder, then upload the new `out/` contents over the rest.
 
@@ -110,5 +109,3 @@ For later updates, delete the old `_next` folder, then upload the new `out/` con
 - gives pages clean URLs with a trailing slash, such as `/contact/`
 - shows `404.html` for missing pages
 - sets long caching for the hashed files in `_next/static`
-
-The redirects only apply to `johnmacaday.com` and `www.johnmacaday.com`, so the `wp` subdomain is left alone.
