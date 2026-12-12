@@ -47,9 +47,11 @@ export const homeNavLinks: NavLink[] = [
   { label: "About", href: "/#about" },
 ];
 
-export const innerNavLinks = homeNavLinks.filter(
-  ({ label }) => label !== "Process",
-);
+export const innerNavLinks: NavLink[] = [
+  { label: "Work", href: "/#work" },
+  { label: "Services", href: "/#services" },
+  { label: "About", href: "/about" },
+];
 
 export const hero = {
   status: "Available for new projects",
@@ -137,6 +139,9 @@ export const workProcess = {
 };
 
 export const about = {
+  metaTitle: "About",
+  metaDescription:
+    "John Macaday is a web developer in Quezon City, Philippines, with a BS in Computer Science, 7+ years of WordPress work and a background in agency teams.",
   label: "About me",
   title: "I like owning the technical side, so you don't have to.",
   paragraphs: [

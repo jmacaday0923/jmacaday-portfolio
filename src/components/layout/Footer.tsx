@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/data/site";
 
@@ -7,6 +8,8 @@ const links = [
   { label: "GitHub", href: site.githubUrl, newTab: true },
   { label: "Resume (PDF)", href: site.resumeUrl, newTab: true },
 ];
+
+const linkStyles = "py-1.5 text-secondary transition-colors hover:text-fg";
 
 export function Footer({ showEmail }: { showEmail: boolean }) {
   const visibleLinks = showEmail ? [emailLink, ...links] : links;
@@ -18,6 +21,11 @@ export function Footer({ showEmail }: { showEmail: boolean }) {
           © 2026 {site.name} · {site.location}
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <li>
+            <Link href="/about" className={linkStyles}>
+              About
+            </Link>
+          </li>
           {visibleLinks.map((link) => (
             <li key={link.label}>
               <a
@@ -26,7 +34,7 @@ export function Footer({ showEmail }: { showEmail: boolean }) {
                   target: "_blank",
                   rel: "noopener",
                 })}
-                className="py-1.5 text-secondary transition-colors hover:text-fg"
+                className={linkStyles}
               >
                 {link.label}
                 {"newTab" in link && (

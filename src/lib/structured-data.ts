@@ -10,6 +10,21 @@ const address = {
   addressCountry: site.address.country,
 };
 
+const person = {
+  "@type": "Person",
+  "@id": personId,
+  name: site.name,
+  jobTitle: site.jobTitle,
+  description: site.description,
+  url: `${site.url}/`,
+  image: `${site.url}/images/portrait.jpg`,
+  email: site.email,
+  address,
+  knowsAbout: about.toolGroups.flatMap(({ tools }) => tools),
+  worksFor: { "@id": businessId },
+  sameAs: [site.githubUrl],
+};
+
 export const homeStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -22,20 +37,7 @@ export const homeStructuredData = {
       inLanguage: "en",
       publisher: { "@id": businessId },
     },
-    {
-      "@type": "Person",
-      "@id": personId,
-      name: site.name,
-      jobTitle: site.jobTitle,
-      description: site.description,
-      url: `${site.url}/`,
-      image: `${site.url}/images/portrait.jpg`,
-      email: site.email,
-      address,
-      knowsAbout: about.toolGroups.flatMap(({ tools }) => tools),
-      worksFor: { "@id": businessId },
-      sameAs: [site.githubUrl],
-    },
+    person,
     {
       "@type": "Organization",
       "@id": businessId,
@@ -65,6 +67,15 @@ export const homeStructuredData = {
       areaServed: site.areaServed,
     })),
   ],
+};
+
+export const aboutStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  url: `${site.url}/about/`,
+  name: `About ${site.name}`,
+  description: about.metaDescription,
+  mainEntity: person,
 };
 
 export function caseStudyStructuredData(project: CaseStudyProject) {

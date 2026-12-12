@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Portrait } from "@/components/ui/Portrait";
 import { cta, hero } from "@/data/site";
 
 export function Hero() {
@@ -26,16 +26,7 @@ export function Hero() {
       </div>
 
       <div className="relative w-full max-w-[460px]">
-        <Image
-          src={hero.portrait.src}
-          alt={hero.portrait.alt}
-          width={960}
-          height={1200}
-          loading="eager"
-          fetchPriority="high"
-          sizes="(min-width: 1024px) 460px, (min-width: 768px) 40vw, (min-width: 524px) 460px, calc(100vw - 64px)"
-          className="aspect-4/5 w-full rounded-card bg-raised object-cover"
-        />
+        <Portrait />
         <p className="absolute -top-4 -right-4 rounded-full bg-accent px-4 py-2 font-mono text-xs leading-[18px] font-medium text-canvas lg:top-7">
           {hero.locationBadge}
         </p>

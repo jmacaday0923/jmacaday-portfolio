@@ -1,3 +1,4 @@
+import { ToolGroups } from "@/components/about/ToolGroups";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { about } from "@/data/site";
@@ -25,23 +26,7 @@ export function About() {
       </div>
       <div className="reveal">
         <h3 className="text-[22px] leading-tight">{about.toolsTitle}</h3>
-        {about.toolGroups.map((group) => (
-          <div key={group.title} className="mt-6">
-            <h4 className="mb-2.5 font-mono text-xs tracking-label text-faint uppercase">
-              {group.title}
-            </h4>
-            <ul className="flex flex-wrap gap-2">
-              {group.tools.map((tool) => (
-                <li
-                  key={tool}
-                  className="rounded-full border border-line-card bg-raised px-3.5 py-1.5 text-sm leading-[22px]"
-                >
-                  {tool}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <ToolGroups heading="h4" className="mt-6" />
       </div>
     </Section>
   );

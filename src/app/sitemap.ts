@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${site.url}/work/${slug}/`,
       lastModified: caseStudy.updated,
     })),
+    { url: `${site.url}/about/`, lastModified: site.updated },
     { url: `${site.url}/contact/`, lastModified: site.updated },
   ];
 }

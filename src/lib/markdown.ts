@@ -31,8 +31,17 @@ const projectList = list(
 
 const serviceList = list(
   services.items.map(
-    ({ title, text, tools }) => `**${title}**: ${text} (${tools.replaceAll(" · ", ", ")})`,
+    ({ title, text, tools }) =>
+      `**${title}**: ${text} (${tools.replaceAll(" · ", ", ")})`,
   ),
+);
+
+const experience = list(
+  proofPoints.map(({ value, text }) => `${value}: ${text}`),
+);
+
+const toolList = list(
+  about.toolGroups.map(({ title, tools }) => `${title}: ${tools.join(", ")}`),
 );
 
 export function markdownResponse(body: string) {
@@ -51,6 +60,7 @@ ${hero.text}
 ## Pages
 
 - [Home](${site.url}/index.md): services, selected work, process and background
+- [About](${site.url}/about/index.md): background, experience and tools
 - [Start a project](${site.url}/contact/index.md): how to get in touch and what happens next
 
 ## Services
@@ -75,7 +85,7 @@ ${hero.title} ${hero.titleAccent}
 
 ${hero.text}
 
-${list(proofPoints.map(({ value, text }) => `${value}: ${text}`))}
+${experience}
 
 ## Services
 
@@ -95,11 +105,31 @@ ${list(workProcess.steps.map(({ title, text }) => `**${title}**: ${text}`))}
 
 ${about.paragraphs.join("\n\n")}
 
-${list(about.toolGroups.map(({ title, tools }) => `${title}: ${tools.join(", ")}`))}
+${toolList}
 
 ## Contact
 
 ${hero.status}.
+
+${contactDetails}
+`;
+
+export const aboutMarkdown = `
+# About ${site.name}
+
+${summary}
+
+${[hero.text, ...about.paragraphs].join("\n\n")}
+
+## Experience
+
+${experience}
+
+## ${about.toolsTitle}
+
+${toolList}
+
+## Contact
 
 ${contactDetails}
 `;
