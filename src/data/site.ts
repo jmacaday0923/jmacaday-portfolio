@@ -30,9 +30,9 @@ export const site = {
   address: { locality: "Quezon City", country: "PH" },
   hours: "10 AM to 7 PM AEST, US overlap on request",
 
-  // TODO: replace with real details
+  // TODO: replace with the real address
   email: "[YOUR EMAIL]",
-  githubUrl: "https://github.com/your-username",
+  githubUrl: "https://github.com/jmacaday0923",
   // TODO: replace public/resume.pdf with the real file
   resumeUrl: "/resume.pdf",
 };
@@ -56,7 +56,6 @@ export const hero = {
   titleAccent: "easy to run.",
   text: "I'm John, a web developer with 7+ years of building, fixing and speeding up WordPress sites for businesses and schools in New Zealand, Australia, the USA and Ireland. You get the design, the code, the SEO and the automations behind it, from one person.",
   secondaryCta: { label: "See my work", href: "/#work" },
-  // TODO: replace public/images/portrait.jpg with a real photo (4:5)
   portrait: {
     src: "/images/portrait.jpg",
     alt: "Portrait of John Macaday",
