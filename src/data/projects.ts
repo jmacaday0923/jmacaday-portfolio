@@ -11,6 +11,7 @@ export type CaseStudy = {
   role: string;
   stack: string;
   market: string;
+  cover: ProjectImage;
   brief: string;
   built: string;
   feature: { label: string; title: string; steps: Step[] };
@@ -62,6 +63,10 @@ export const projects: Project[] = [
       role: "Full site build",
       stack: "WordPress, PHP, JavaScript",
       market: "New Zealand",
+      cover: {
+        src: "/images/applied-cover.jpg",
+        alt: "Applied Instruments homepage",
+      },
       // TODO: write the brief
       brief:
         "[ONE OR TWO LINES ON WHAT APPLIED INSTRUMENTS NEEDED AND WHY THE OLD SITE FELL SHORT]",

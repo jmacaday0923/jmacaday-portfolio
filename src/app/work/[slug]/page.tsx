@@ -44,8 +44,8 @@ export default async function CaseStudyPage({
   const project = getCaseStudy(slug);
   if (!project) notFound();
 
-  const { title, image, caseStudy } = project;
-  const { feature, gallery, quote, closing } = caseStudy;
+  const { title, caseStudy } = project;
+  const { cover, feature, gallery, quote, closing } = caseStudy;
 
   return (
     <PageShell>
@@ -66,12 +66,12 @@ export default async function CaseStudyPage({
         </header>
         <ProjectMeta project={project} />
         <Image
-          src={image.src}
-          alt={image.alt}
-          width={1600}
-          height={1000}
+          src={cover.src}
+          alt={cover.alt}
+          width={1920}
+          height={960}
           loading="eager"
-          className="mt-14 aspect-16/8 w-full rounded-card bg-raised object-cover"
+          className="mt-14 aspect-2/1 w-full rounded-card bg-raised object-cover"
         />
         <div className="reveal mt-18 grid gap-12 md:mt-24 md:grid-cols-2 md:gap-14">
           <TextBlock

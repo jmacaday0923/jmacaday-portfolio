@@ -47,9 +47,8 @@ To replace an image, keep the same file name. The build does not resize images, 
 | --- | --- |
 | `portrait.jpg` | 960 × 1200 |
 | `applied-instruments.jpg`, `hazardco.jpg`, `rangitoto.jpg`, `kinsley.jpg` | 1600 × 1000 |
+| `applied-cover.jpg` (wide case study image) | 1920 × 960 |
 | `applied-filter.jpg`, `applied-product.jpg` | 1600 × 1200 |
-
-`applied-instruments.jpg` is also the wide image on the case study page, where the top and bottom are cropped slightly.
 
 ## Add a project
 
