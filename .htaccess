@@ -27,8 +27,8 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 <IfModule mod_mime.c>
-  AddType text/markdown .md
-  AddCharset utf-8 .md .txt
+  AddType 'text/markdown; charset=utf-8' .md
+  AddType 'text/plain; charset=utf-8' .txt
 </IfModule>
 
 # Tells AI agents where the site summary and the Markdown version are
