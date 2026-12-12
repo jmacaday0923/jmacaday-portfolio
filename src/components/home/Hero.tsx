@@ -32,6 +32,8 @@ export function Hero() {
           width={960}
           height={1200}
           loading="eager"
+          fetchPriority="high"
+          sizes="(min-width: 1024px) 460px, (min-width: 768px) 40vw, (min-width: 524px) 460px, calc(100vw - 64px)"
           className="aspect-4/5 w-full rounded-card bg-raised object-cover"
         />
         <p className="absolute -top-4 -right-4 rounded-full bg-accent px-4 py-2 font-mono text-xs leading-[18px] font-medium text-canvas lg:top-7">

@@ -73,6 +73,8 @@ export default async function CaseStudyPage({
           width={1920}
           height={960}
           loading="eager"
+          fetchPriority="high"
+          sizes="(min-width: 1264px) 1200px, calc(100vw - 64px)"
           className="mt-14 aspect-2/1 w-full rounded-card bg-raised object-cover"
         />
         <div className="reveal mt-18 grid gap-12 md:mt-24 md:grid-cols-2 md:gap-14">
@@ -106,6 +108,7 @@ export default async function CaseStudyPage({
               alt={item.alt}
               width={1600}
               height={1200}
+              sizes="(min-width: 1264px) 590px, (min-width: 768px) 50vw, calc(100vw - 64px)"
               className="reveal aspect-4/3 w-full rounded-[20px] bg-raised object-cover"
             />
           ))}

@@ -17,6 +17,7 @@ export function ProjectCard({ project }: { project: Project }) {
           alt={image.alt}
           width={1600}
           height={1000}
+          sizes="(min-width: 1264px) 600px, (min-width: 768px) 50vw, calc(100vw - 64px)"
           className="aspect-16/10 w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>
