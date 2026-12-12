@@ -66,9 +66,8 @@ export const projects: Project[] = [
         src: "/images/applied-cover.jpg",
         alt: "Applied Instruments product range with its filter sidebar",
       },
-      // TODO: write the brief
       brief:
-        "[ONE OR TWO LINES ON WHAT APPLIED INSTRUMENTS NEEDED AND WHY THE OLD SITE FELL SHORT]",
+        "Applied Instruments' old website was outdated, and buyers had no easy way to search or filter the products. They needed a modern site that makes the right instrument easy to find.",
       built:
         "The full WordPress site, from page templates to the product catalogue. Products live in their own custom post type, so the team adds and edits instruments the same way they edit any page.",
       feature: {
