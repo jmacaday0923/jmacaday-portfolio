@@ -143,6 +143,19 @@ export const projects: Project[] = [
     image: { src: "/images/kinsley.jpg", alt: "Kinsley Group website" },
     url: "https://kinsleygroup.com/",
   },
+  {
+    slug: "dt-construction-consultants",
+    title: "DT Construction Consultants",
+    description:
+      "Designed and built in Squarespace for a construction management consultant in the Bahamas. One page covers the services, past projects and client testimonials, with a clear way to get in touch.",
+    tags: ["Design", "Full build", "Squarespace"],
+    filters: ["build"],
+    image: {
+      src: "/images/dt-construction.jpg",
+      alt: "DT Construction Consultants website",
+    },
+    url: "https://www.dtconstructionconsultants.com/",
+  },
 ];
 
 export const caseStudies = projects.filter(
