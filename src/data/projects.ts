@@ -46,7 +46,7 @@ export const projects: Project[] = [
     title: "Applied Instruments",
     description:
       "I built the whole site. Its live product filter combines categories and tags on a custom product type, so buyers narrow the catalogue in a few clicks.",
-    tags: ["Full build", "Custom dev", "New Zealand"],
+    tags: ["Full build", "Custom dev", "New Zealand", "Via agency"],
     filters: ["build", "custom"],
     image: {
       src: "/images/applied-instruments.jpg",
@@ -56,10 +56,10 @@ export const projects: Project[] = [
     caseStudy: {
       title: "A product catalogue buyers can narrow down in a few clicks.",
       intro:
-        "I built the whole site for Applied Instruments in New Zealand. The centrepiece is a live product filter that lets visitors find the right instrument without digging through menus.",
+        "I built the whole site for Applied Instruments in New Zealand, working through an agency. The centrepiece is a live product filter that lets visitors find the right instrument without digging through menus.",
       metaDescription:
         "How I built the Applied Instruments WordPress site, with a live product filter that combines categories and tags on a custom post type.",
-      role: "Full site build",
+      role: "Full site build, via agency",
       stack: "WordPress, PHP, JavaScript",
       market: "New Zealand",
       cover: {
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     title: "HazardCo",
     description:
       "Helped turn a NZ-only site into a multisite that launched Australia while protecting rankings. Built the GA4 and Salesforce link behind free-trial signups, and fixed the issues a full crawl audit found.",
-    tags: ["Custom dev", "SEO & speed", "NZ + AU"],
+    tags: ["Custom dev", "SEO & speed", "NZ + AU", "Via agency"],
     filters: ["custom", "seo"],
     image: { src: "/images/hazardco.jpg", alt: "HazardCo website" },
     url: "https://hazardco.com/nz/",
@@ -119,7 +119,7 @@ export const projects: Project[] = [
     title: "Rangitoto College",
     description:
       "New Zealand's largest secondary school. Homepage blocks built with ACF, custom post types, and a feed that fills the monthly Mailchimp newsletter on its own. Staff just hit send.",
-    tags: ["Custom dev", "Automation", "Education"],
+    tags: ["Custom dev", "Automation", "Education", "Via agency"],
     filters: ["custom", "seo"],
     image: { src: "/images/rangitoto.jpg", alt: "Rangitoto College website" },
     url: "https://www.rangitoto.school.nz/",
@@ -129,7 +129,7 @@ export const projects: Project[] = [
     title: "Kinsley Group",
     description:
       "A full redesign I designed and built on my own in Elementor Pro: new look, new structure, and global styles that keep every page consistent as the site grows.",
-    tags: ["Design", "Full build", "Elementor Pro"],
+    tags: ["Design", "Full build", "Elementor Pro", "Via agency"],
     filters: ["build"],
     image: { src: "/images/kinsley.jpg", alt: "Kinsley Group website" },
     url: "https://kinsleygroup.com/",
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     title: "DT Construction Consultants",
     description:
       "Designed and built in Squarespace for a construction management consultant in the Bahamas. One page covers the services, past projects and client testimonials, with a clear way to get in touch.",
-    tags: ["Design", "Full build", "Squarespace"],
+    tags: ["Design", "Full build", "Squarespace", "Direct client"],
     filters: ["build"],
     image: {
       src: "/images/dt-construction.jpg",
