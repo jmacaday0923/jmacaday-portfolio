@@ -41,6 +41,10 @@
 }
 
 @layer base {
+  * {
+    outline-color: var(--color-accent);
+  }
+
   html {
     color-scheme: dark;
     background-color: var(--color-canvas);

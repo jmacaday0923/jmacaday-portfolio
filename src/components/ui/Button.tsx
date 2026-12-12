@@ -18,7 +18,7 @@ const variants: Record<ButtonVariant, string> = {
   // An inset ring keeps the 1px outline from adding to the 44px height.
   secondary:
     "text-fg ring-1 ring-line-strong ring-inset hover:ring-fg forced-colors:border",
-  dark: "bg-canvas text-fg hover:bg-raised focus-visible:outline-canvas",
+  dark: "bg-canvas text-fg hover:bg-raised outline-canvas",
 };
 
 export function Button({
