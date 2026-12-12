@@ -15,10 +15,10 @@ I'm John, a web developer with 7+ years of building, fixing and speeding up Word
 
 One developer for the whole job, from first layout to the last redirect. No hand-offs between a designer, a developer and an SEO person. I scope it, build it and keep it running.
 
-- **WordPress builds**: New sites and full rebuilds, from your Figma file or from scratch. Moving off Wix, GoDaddy or Squarespace too. (Elementor Pro · Divi · ACF · Figma to WP)
-- **Custom features**: When a plugin won't cut it: custom post types, live filters, custom plugins and WooCommerce stores built around how you sell. (PHP · JavaScript · MySQL · WooCommerce)
-- **Technical SEO & speed**: Full crawl audits, fixed indexing issues, schema markup and lighter pages, so Google finds you and visitors stay. (Screaming Frog · GA4 · Search Console · Rank Math)
-- **Automations**: Forms that land in your CRM, follow-up emails and texts that send themselves, and fewer jobs done by hand. (Zapier · HubSpot · Mailchimp · Python)
+- **WordPress builds**: New sites and full rebuilds, from your Figma file or from scratch. Moving off Wix, GoDaddy or Squarespace too. (Elementor Pro, Divi, ACF, Figma to WP)
+- **Custom features**: When a plugin won't cut it: custom post types, live filters, custom plugins and WooCommerce stores built around how you sell. (PHP, JavaScript, MySQL, WooCommerce)
+- **Technical SEO & speed**: Full crawl audits, fixed indexing issues, schema markup and lighter pages, so Google finds you and visitors stay. (Screaming Frog, GA4, Search Console, Rank Math)
+- **Automations**: Forms that land in your CRM, follow-up emails and texts that send themselves, and fewer jobs done by hand. (Zapier, HubSpot, Mailchimp, Python)
 
 ## Selected work
 
