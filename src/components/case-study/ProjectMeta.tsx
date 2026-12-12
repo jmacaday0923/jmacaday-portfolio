@@ -1,17 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { MetaItem } from "@/components/ui/MetaItem";
 import type { CaseStudyProject } from "@/data/projects";
-
-function MetaItem({ term, children }: { term: string; children: ReactNode }) {
-  return (
-    <div>
-      <dt className="font-mono text-[13px] tracking-label text-faint uppercase">
-        {term}
-      </dt>
-      <dd className="mt-2 font-medium">{children}</dd>
-    </div>
-  );
-}
 
 export function ProjectMeta({ project }: { project: CaseStudyProject }) {
   const { caseStudy, url } = project;
