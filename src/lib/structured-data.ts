@@ -138,7 +138,7 @@ export function conceptStudyStructuredData(project: ConceptProject) {
         about: {
           "@type": "CreativeWork",
           name: `${title} (website concept for a fictional clinic)`,
-          url: concept.prototypes[0].href,
+          url: project.url,
         },
       },
       {

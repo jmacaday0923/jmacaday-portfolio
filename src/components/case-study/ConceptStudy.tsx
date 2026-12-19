@@ -24,9 +24,17 @@ function Lede({ text }: { text: string }) {
 
 export function ConceptStudy({ project }: { project: ConceptProject }) {
   const { title, concept } = project;
-  const { film, idea, finder, motion, booking, mobile, styleGuide, closing } =
-    concept;
-  const [desktopPrototype] = concept.prototypes;
+  const {
+    film,
+    idea,
+    finder,
+    motion,
+    booking,
+    mobile,
+    styleGuide,
+    builds,
+    closing,
+  } = concept;
 
   return (
     <>
@@ -58,17 +66,23 @@ export function ConceptStudy({ project }: { project: ConceptProject }) {
           <MetaItem term="My role">{concept.role}</MetaItem>
           <MetaItem term="Tools">{concept.tools}</MetaItem>
           <MetaItem term="Year">{concept.year}</MetaItem>
-          <MetaItem term="Prototype">
-            <a
-              href={desktopPrototype.href}
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center gap-1.5 text-accent transition-colors hover:text-accent-hover"
-            >
-              Open in Figma
-              <ArrowUpRight aria-hidden size={17} />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
+          <MetaItem term="Live sites">
+            <ul>
+              {builds.items.map((build) => (
+                <li key={build.href}>
+                  <a
+                    href={build.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-1.5 text-accent transition-colors hover:text-accent-hover"
+                  >
+                    {build.name}
+                    <ArrowUpRight aria-hidden size={17} />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </MetaItem>
         </dl>
         <LoopingFilm
@@ -236,7 +250,64 @@ export function ConceptStudy({ project }: { project: ConceptProject }) {
         />
       </Section>
 
-      <Section compact>
+      <Section labelledBy="builds-title" compact>
+        <div className="reveal">
+          <SectionHeading
+            id="builds-title"
+            label="Built for real"
+            title="Then I built it, twice."
+            size="small"
+          />
+          <Lede text={builds.text} />
+        </div>
+        <ul className="mt-10 grid gap-5 md:grid-cols-2">
+          {builds.items.map((build) => (
+            <li
+              key={build.href}
+              className="reveal flex flex-col rounded-card border border-line-card bg-card p-7"
+            >
+              <h3 className="text-[26px] leading-tight">{build.name}</h3>
+              <p className="mt-1 font-mono text-[13px] text-faint">
+                {build.host}
+              </p>
+              <p className="mt-4 text-[15px] text-secondary">{build.text}</p>
+              <p className="mt-4 text-[15px] font-semibold">{build.scores}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
+                <Button href={build.href} target="_blank" rel="noopener">
+                  Visit the site
+                  <ArrowUpRight aria-hidden size={17} />
+                  <span className="sr-only">
+                    : {build.name} (opens in a new tab)
+                  </span>
+                </Button>
+                {[
+                  { label: "See the code", href: build.repo },
+                  { label: "How it was built", href: build.docs },
+                ].map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-1.5 py-1.5 text-[15px] font-medium text-accent transition-colors hover:text-accent-hover"
+                  >
+                    {link.label}
+                    <ArrowUpRight aria-hidden size={16} />
+                    <span className="sr-only">
+                      : {build.name} (opens in a new tab)
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="reveal mt-8 max-w-[710px] text-[17px] text-secondary">
+          {builds.connection}
+        </p>
+      </Section>
+
+      <Section alt compact>
         <section
           aria-labelledby="prototype-title"
           className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between"

@@ -186,7 +186,7 @@ ${result ? `\n## The result\n\n${result}\n` : ""}${
 }
 
 export function conceptStudyMarkdown({ title, concept }: ConceptProject) {
-  const { idea, finder, motion, booking, mobile, styleGuide } = concept;
+  const { idea, finder, motion, booking, mobile, styleGuide, builds } = concept;
 
   return `
 # ${title}: ${concept.title}
@@ -199,6 +199,7 @@ ${list([
   `Role: ${concept.role}`,
   `Tools: ${concept.tools}`,
   `Year: ${concept.year}`,
+  ...builds.items.map(({ name, href }) => `Live site, ${name}: ${href}`),
   ...concept.prototypes.map(({ label, href }) => `${label}: ${href}`),
   `Designed by: ${site.name}, ${site.url}/`,
 ])}
@@ -234,5 +235,18 @@ ${mobile.text}
 ${styleGuide.text}
 
 Covers: ${styleGuide.topics.join(", ")}.
+
+## Built for real
+
+${builds.text}
+
+${list(
+  builds.items.map(
+    ({ name, href, repo, docs, text, scores }) =>
+      `**${name}** (${href}): ${text} ${scores}. Code: ${repo}. How it was built: ${docs}`,
+  ),
+)}
+
+${builds.connection}
 `;
 }

@@ -19,6 +19,17 @@ export type ProjectFilm = {
  */
 export type PendingImage = ProjectImage & { placeholder: string };
 
+/** A live build of a concept, with its code and write-up. */
+export type ConceptBuild = {
+  name: string;
+  href: string;
+  host: string;
+  repo: string;
+  docs: string;
+  text: string;
+  scores: string;
+};
+
 export type ConceptStudy = {
   title: string;
   intro: string;
@@ -39,6 +50,7 @@ export type ConceptStudy = {
   booking: { text: string; image: PendingImage };
   mobile: { text: string; page: PendingImage };
   styleGuide: { text: string; topics: string[]; page: PendingImage };
+  builds: { text: string; items: ConceptBuild[]; connection: string };
   prototypes: { label: string; href: string }[];
   closing: { label: string; title: string };
   updated: string;
@@ -163,25 +175,26 @@ export const projects: Project[] = [
   {
     slug: "underglow",
     title: "Underglow",
-    description: "A skin clinic website that starts below the surface.",
-    tags: ["Website design", "Prototype", "Motion", "Style guide"],
-    filters: ["design"],
+    description:
+      "A skin clinic site I designed in Figma, then built twice: once in WordPress with Elementor, once in Next.js. Both are live and score 99 to 100 on Google PageSpeed.",
+    tags: ["Concept", "Design", "WordPress + Elementor", "Next.js"],
+    filters: ["build", "custom", "design"],
     image: {
       src: "/images/underglow-cover.jpg",
       alt: "Underglow homepage, with an illustration of skin cut away to show its layers",
     },
     film: underglowFilm,
-    url: "https://www.figma.com/proto/GtDX05CTnSCx2eQkmaD4eJ/Underglow?node-id=6-2&starting-point-node-id=6%3A2&scaling=scale-down-width&hide-ui=1",
+    url: "https://underglow-wp.johnmacaday.com/",
     concept: {
       title: "A skin clinic website that starts below the surface.",
       intro:
-        "Most clinic sites lean on stock photos of faces. I designed this one around a single illustration of skin, cut away to show its layers, so visitors can see how deep each treatment works.",
+        "Most clinic sites lean on stock photos of faces. I designed this one around a single illustration of skin, cut away to show its layers, so visitors can see how deep each treatment works. Then I built it for real, twice: once in WordPress with Elementor, and once in Next.js.",
       notice:
-        "This is a concept project. Underglow is a fictional clinic, and its prices and treatment details are placeholders.",
+        "This is a concept project. Underglow is a fictional clinic, its prices and treatment details are placeholders, and the booking form doesn't take real bookings.",
       metaDescription:
-        "Underglow, a website concept for a fictional skin clinic, organized by skin depth, with a treatment finder, booking flow, motion and a style guide, designed in Figma.",
-      role: "Concept, design direction, prototype",
-      tools: "Figma, Claude",
+        "Underglow, a website concept for a fictional skin clinic, designed in Figma and built twice: in WordPress with Elementor, and in Next.js. Both live versions score 99 to 100 on PageSpeed.",
+      role: "Design, build and launch",
+      tools: "Figma, WordPress, Elementor, ACF, Next.js, Claude",
       year: "2026",
       film: underglowFilm,
       problem:
@@ -263,6 +276,31 @@ export const projects: Project[] = [
           alt: "The Underglow style guide: wordmark, color with contrast-checked text pairs, type, spacing and shape, buttons, page components, the treatment finder, illustration, motion and voice",
           placeholder: "Style guide, full page (PNG)",
         },
+      },
+      builds: {
+        text: "The design didn't stop in Figma. I built the same site two ways, so you can compare them. Both are live, and the code is public.",
+        items: [
+          {
+            name: "WordPress + Elementor",
+            href: "https://underglow-wp.johnmacaday.com/",
+            host: "underglow-wp.johnmacaday.com",
+            repo: "https://github.com/jmacaday0923/underglow-wp",
+            docs: "https://github.com/jmacaday0923/underglow-wp/blob/main/docs/HOW-IT-WAS-BUILT.md",
+            text: "For a clinic that wants to edit everything itself. Prices live in WordPress, and the page is built in free Elementor, with five widgets I wrote for the illustration, finder and booking form. No Pro license to renew.",
+            scores: "PageSpeed 100 on phone, 99 on desktop",
+          },
+          {
+            name: "Next.js",
+            href: "https://underglow.johnmacaday.com/",
+            host: "underglow.johnmacaday.com",
+            repo: "https://github.com/jmacaday0923/underglow-next",
+            docs: "https://github.com/jmacaday0923/underglow-next/blob/main/docs/HOW-IT-WAS-BUILT.md",
+            text: "For the fastest site possible. It's built into plain files, so there's no server code to patch and hosting costs very little.",
+            scores: "PageSpeed 100 on phone, 99 on desktop",
+          },
+        ],
+        connection:
+          "The two are connected. Change a price in WordPress, and the Next.js site rebuilds itself with the new price a couple of minutes later.",
       },
       prototypes: [
         {
