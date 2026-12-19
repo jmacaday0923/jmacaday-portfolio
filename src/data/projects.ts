@@ -191,13 +191,13 @@ export const projects: Project[] = [
         layers: [
           {
             name: "Surface",
-            color: "#ccb7e8",
+            color: "#cdb9e8",
             text: "What you see in the mirror",
           },
-          { name: "Epidermis", color: "#b24a9b", text: "Tone and glow" },
-          { name: "Dermis", color: "#f48eb3", text: "Scars and firmness" },
-          { name: "Fat", color: "#f9cfe0", text: "Volume and shape" },
-          { name: "Muscle", color: "#c8336f", text: "Lines when you move" },
+          { name: "Epidermis", color: "#b24c9c", text: "Tone and glow" },
+          { name: "Dermis", color: "#f48fb4", text: "Scars and firmness" },
+          { name: "Fat", color: "#fff1f4", text: "Volume and shape" },
+          { name: "Muscle", color: "#c9356f", text: "Lines when you move" },
         ],
         page: {
           src: "/images/underglow-desktop.png",
@@ -260,7 +260,7 @@ export const projects: Project[] = [
         ],
         page: {
           src: "/images/underglow-style-guide.png",
-          alt: "The Underglow style guide, covering color, type, spacing, buttons, components, illustration, motion and voice",
+          alt: "The Underglow style guide: wordmark, color with contrast-checked text pairs, type, spacing and shape, buttons, page components, the treatment finder, illustration, motion and voice",
           placeholder: "Style guide, full page (PNG)",
         },
       },
