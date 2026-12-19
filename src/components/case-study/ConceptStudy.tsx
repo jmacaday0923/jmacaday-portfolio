@@ -82,6 +82,18 @@ export function ConceptStudy({ project }: { project: ConceptProject }) {
                   </a>
                 </li>
               ))}
+              <li className="mt-2">
+                <a
+                  href={concept.prototypes[0].href}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex items-center gap-1.5 text-accent transition-colors hover:text-accent-hover"
+                >
+                  Figma prototype
+                  <ArrowUpRight aria-hidden size={17} />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
             </ul>
           </MetaItem>
         </dl>
