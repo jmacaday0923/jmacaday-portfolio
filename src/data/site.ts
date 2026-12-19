@@ -35,7 +35,7 @@ export const site = {
   githubUrl: "https://github.com/jmacaday0923",
   resumeUrl: "/resume.pdf",
 
-  updated: "2026-12-12",
+  updated: "2026-12-19",
 };
 
 export const cta = { label: "Start a project", href: "/contact" };
@@ -74,7 +74,10 @@ export const proofPoints = [
   { value: "7+ years", text: "building and maintaining websites" },
   { value: "10–20+", text: "WordPress sites looked after at once" },
   { value: "4 countries", text: "NZ, Australia, the USA and Ireland" },
-  { value: "BS CompSci", text: "a Computer Science degree behind every build" },
+  {
+    value: "100 / 99",
+    text: "PageSpeed on phone and desktop for my latest build",
+  },
 ];
 
 export const services = {
@@ -92,8 +95,8 @@ export const services = {
     {
       icon: CodeXml,
       title: "Custom features",
-      text: "When a plugin won't cut it: custom post types, live filters, custom plugins and WooCommerce stores built around how you sell.",
-      tools: "PHP · JavaScript · MySQL · WooCommerce",
+      text: "When a plugin won't cut it: custom post types, custom Elementor widgets, live filters, custom plugins and WooCommerce stores built around how you sell.",
+      tools: "PHP · JavaScript · Next.js · WooCommerce",
     },
     {
       icon: Gauge,
@@ -112,7 +115,7 @@ export const services = {
 
 export const work = {
   label: "Selected work",
-  title: "Sites real people use every day.",
+  title: "Live client sites, and one concept I built from start to finish.",
 };
 
 export const workProcess = {
@@ -167,6 +170,7 @@ export const about = {
         "PHP",
         "JavaScript",
         "React",
+        "Next.js",
         "Node.js",
         "Python",
         "MySQL",
