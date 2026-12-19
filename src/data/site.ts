@@ -65,7 +65,7 @@ export const hero = {
   },
   nowBuilding: {
     label: "Now building",
-    text: "Divi 5 + WooCommerce online stores",
+    text: "Fast sites in WordPress and Next.js",
   },
   locationBadge: "Quezon City, PH · GMT+8",
 };
