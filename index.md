@@ -23,6 +23,7 @@ One developer for the whole job, from first layout to the last redirect. No hand
 ## Selected work
 
 - [Applied Instruments](https://johnmacaday.com/work/applied-instruments/index.md): I built the whole site. Its live product filter combines categories and tags on a custom product type, so buyers narrow the catalogue in a few clicks.
+- [Underglow](https://johnmacaday.com/work/underglow/index.md): A skin clinic website that starts below the surface.
 - [HazardCo](https://hazardco.com/nz/): Helped turn a NZ-only site into a multisite that launched Australia while protecting rankings. Built the GA4 and Salesforce link behind free-trial signups, and fixed the issues a full crawl audit found.
 - [Rangitoto College](https://www.rangitoto.school.nz/): New Zealand's largest secondary school. Homepage blocks built with ACF, custom post types, and a feed that fills the monthly Mailchimp newsletter on its own. Staff just hit send.
 - [Kinsley Group](https://kinsleygroup.com/): A full redesign I designed and built on my own in Elementor Pro: new look, new structure, and global styles that keep every page consistent as the site grows.
