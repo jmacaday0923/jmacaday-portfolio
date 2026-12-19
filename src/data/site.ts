@@ -124,7 +124,7 @@ export const workProcess = {
   steps: [
     {
       title: "Scope",
-      text: "A short call to agree what the site must do, what done looks like, the timeline and the price.",
+      text: "A short call to agree what the site must do, what done looks like, the timeline and the price. Anything new after that gets its own quote before I start it.",
     },
     {
       title: "Build",
@@ -206,7 +206,7 @@ export const contact = {
   nextTitle: "What happens next",
   nextSteps: [
     "I read your message and reply, usually within minutes during my working hours.",
-    "We agree on scope, timeline and price, in writing.",
+    "We agree on scope, timeline and price, in writing. Anything outside that gets a quote first.",
     "I start building on a staging site you can check anytime.",
   ],
   needs: [
