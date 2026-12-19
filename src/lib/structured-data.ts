@@ -1,4 +1,4 @@
-import type { CaseStudyProject } from "@/data/projects";
+import type { CaseStudyProject, ConceptProject } from "@/data/projects";
 import { about, services, site } from "@/data/site";
 
 const personId = `${site.url}/#person`;
@@ -99,6 +99,47 @@ export function caseStudyStructuredData(project: CaseStudyProject) {
           url: `${site.url}/`,
         },
         about: { "@type": "Organization", name: title, url: project.url },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { name: "Home", item: `${site.url}/` },
+          { name: title, item: url },
+        ].map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          ...item,
+        })),
+      },
+    ],
+  };
+}
+
+export function conceptStudyStructuredData(project: ConceptProject) {
+  const { slug, title, concept } = project;
+  const url = `${site.url}/work/${slug}/`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: concept.title,
+        description: concept.metaDescription,
+        image: `${site.url}${project.image.src}`,
+        url,
+        dateModified: concept.updated,
+        author: {
+          "@type": "Person",
+          "@id": personId,
+          name: site.name,
+          url: `${site.url}/`,
+        },
+        about: {
+          "@type": "CreativeWork",
+          name: `${title} (website concept for a fictional clinic)`,
+          url: concept.prototypes[0].href,
+        },
       },
       {
         "@type": "BreadcrumbList",

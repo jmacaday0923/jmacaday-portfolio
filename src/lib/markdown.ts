@@ -1,4 +1,8 @@
-import { projects, type CaseStudyProject } from "@/data/projects";
+import {
+  projects,
+  type CaseStudyProject,
+  type ConceptProject,
+} from "@/data/projects";
 import {
   about,
   contact,
@@ -23,8 +27,9 @@ const contactDetails = list([
 ]);
 
 const projectList = list(
-  projects.map(({ slug, title, url, description, caseStudy }) => {
-    const link = caseStudy ? `${site.url}/work/${slug}/index.md` : url;
+  projects.map(({ slug, title, url, description, caseStudy, concept }) => {
+    const link =
+      caseStudy || concept ? `${site.url}/work/${slug}/index.md` : url;
     return `[${title}](${link}): ${description}`;
   }),
 );
@@ -178,4 +183,56 @@ ${list(feature.steps.map((step) => `**${step.title}**: ${step.text}`))}
 ${result ? `\n## The result\n\n${result}\n` : ""}${
     quote ? `\n> ${quote.text}\n>\n> ${quote.name}, ${quote.role}\n` : ""
   }`;
+}
+
+export function conceptStudyMarkdown({ title, concept }: ConceptProject) {
+  const { idea, finder, motion, booking, mobile, styleGuide } = concept;
+
+  return `
+# ${title}: ${concept.title}
+
+${concept.intro}
+
+${concept.notice}
+
+${list([
+  `Role: ${concept.role}`,
+  `Tools: ${concept.tools}`,
+  `Year: ${concept.year}`,
+  ...concept.prototypes.map(({ label, href }) => `${label}: ${href}`),
+  `Designed by: ${site.name}, ${site.url}/`,
+])}
+
+## The problem
+
+${concept.problem}
+
+## The idea
+
+${idea.text}
+
+${list(idea.layers.map(({ name, text }) => `**${name}**: ${text}`))}
+
+## Treatment finder
+
+${finder.text}
+
+## Motion
+
+${motion.text}
+
+## Booking
+
+${booking.text}
+
+## Mobile
+
+${mobile.text}
+
+## Style guide
+
+${styleGuide.text}
+
+Covers: ${styleGuide.topics.join(", ")}.
+`;
 }

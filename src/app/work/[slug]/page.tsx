@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ConceptStudy } from "@/components/case-study/ConceptStudy";
 import { ClientQuote } from "@/components/case-study/ClientQuote";
 import { FeatureSteps } from "@/components/case-study/FeatureSteps";
 import { ProjectMeta } from "@/components/case-study/ProjectMeta";
@@ -14,7 +15,7 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { caseStudies, getCaseStudy } from "@/data/projects";
+import { getCaseStudy, getConceptStudy, studySlugs } from "@/data/projects";
 import { cta } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/metadata";
@@ -23,13 +24,22 @@ import { caseStudyStructuredData } from "@/lib/structured-data";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return caseStudies.map(({ slug }) => ({ slug }));
+  return studySlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const concept = getConceptStudy(slug);
+  if (concept) {
+    return pageMetadata({
+      title: `${concept.title} concept case study`,
+      description: concept.concept.metaDescription,
+      path: `/work/${slug}/`,
+    });
+  }
+
   const project = getCaseStudy(slug);
   if (!project) return {};
 
@@ -44,6 +54,15 @@ export default async function CaseStudyPage({
   params,
 }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
+  const concept = getConceptStudy(slug);
+  if (concept) {
+    return (
+      <PageShell>
+        <ConceptStudy project={concept} />
+      </PageShell>
+    );
+  }
+
   const project = getCaseStudy(slug);
   if (!project) notFound();
 

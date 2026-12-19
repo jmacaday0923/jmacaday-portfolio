@@ -6,6 +6,16 @@ import sharp from "sharp";
 const OUT_DIR = "out";
 const VARIANT = /\/images\/([\w-]+)-(\d+)\.webp/g;
 
+async function firstExisting(paths) {
+  for (const file of paths) {
+    try {
+      await access(file);
+      return file;
+    } catch {}
+  }
+  throw new Error(`No source image for ${paths[0]}`);
+}
+
 const files = await readdir(OUT_DIR, { recursive: true });
 const variants = new Map();
 
@@ -18,8 +28,12 @@ for (const file of files.filter((name) => name.endsWith(".html"))) {
 
 await Promise.all(
   [...variants].map(async ([url, { name, width }]) => {
-    const source = path.join(OUT_DIR, "images", `${name}.jpg`);
-    await access(source);
+    // Screenshots may be JPEG or PNG.
+    const source = await firstExisting(
+      ["jpg", "png"].map((ext) =>
+        path.join(OUT_DIR, "images", `${name}.${ext}`),
+      ),
+    );
     await sharp(source)
       .resize({ width, withoutEnlargement: true })
       .webp({ quality: 78 })

@@ -2,7 +2,47 @@ import type { Step } from "./site";
 
 export type ProjectImage = { src: string; alt: string };
 
-export type ProjectFilter = "build" | "custom" | "seo";
+export type ProjectFilter = "build" | "custom" | "seo" | "design";
+
+/** A short looping film. Each `src` is an MP4 in public/media. */
+export type ProjectFilm = {
+  src: string;
+  smallSrc: string;
+  poster: string;
+  smallPoster: string;
+  label: string;
+};
+
+/**
+ * An image that may not be added yet. Until the file exists in public/,
+ * the page shows a labelled placeholder in its place.
+ */
+export type PendingImage = ProjectImage & { placeholder: string };
+
+export type ConceptStudy = {
+  title: string;
+  intro: string;
+  notice: string;
+  metaDescription: string;
+  role: string;
+  tools: string;
+  year: string;
+  film: ProjectFilm;
+  problem: string;
+  idea: {
+    text: string;
+    layers: { name: string; color: string; text: string }[];
+    page: PendingImage;
+  };
+  finder: { text: string; image: PendingImage };
+  motion: { text: string; frames: ProjectImage[] };
+  booking: { text: string; image: PendingImage };
+  mobile: { text: string; page: PendingImage };
+  styleGuide: { text: string; topics: string[]; page: PendingImage };
+  prototypes: { label: string; href: string }[];
+  closing: { label: string; title: string };
+  updated: string;
+};
 
 export type CaseStudy = {
   title: string;
@@ -30,16 +70,30 @@ export type Project = {
   filters: ProjectFilter[];
   image: ProjectImage;
   url: string;
+  /** Plays in place of the image on the card. */
+  film?: ProjectFilm;
   caseStudy?: CaseStudy;
+  concept?: ConceptStudy;
 };
 
 export type CaseStudyProject = Project & { caseStudy: CaseStudy };
+export type ConceptProject = Project & { concept: ConceptStudy };
 
 export const projectFilters: { id: ProjectFilter; label: string }[] = [
   { id: "build", label: "Full builds" },
   { id: "custom", label: "Custom dev" },
   { id: "seo", label: "SEO & automation" },
+  { id: "design", label: "Design" },
 ];
+
+const underglowFilm: ProjectFilm = {
+  src: "/media/underglow-film-1440.mp4",
+  smallSrc: "/media/underglow-film-960.mp4",
+  poster: "/media/underglow-poster-1440.jpg",
+  smallPoster: "/media/underglow-poster-960.jpg",
+  label:
+    "Film of the Underglow homepage: skin layers rise into place, a line travels down and names each layer, then the treatment finder moves a probe to each layer in turn.",
+};
 
 export const projects: Project[] = [
   {
@@ -107,6 +161,127 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "underglow",
+    title: "Underglow",
+    description: "A skin clinic website that starts below the surface.",
+    tags: ["Website design", "Prototype", "Motion", "Style guide"],
+    filters: ["design"],
+    image: {
+      src: "/images/underglow-cover.jpg",
+      alt: "Underglow homepage, with an illustration of skin cut away to show its layers",
+    },
+    film: underglowFilm,
+    url: "https://www.figma.com/proto/GtDX05CTnSCx2eQkmaD4eJ/Underglow?node-id=6-2&starting-point-node-id=6%3A2&scaling=scale-down-width&hide-ui=1",
+    concept: {
+      title: "A skin clinic website that starts below the surface.",
+      intro:
+        "Most clinic sites lean on stock photos of faces. I designed this one around a single illustration of skin, cut away to show its layers, so visitors can see how deep each treatment works.",
+      notice:
+        "This is a concept project. Underglow is a fictional clinic, and its prices and treatment details are placeholders.",
+      metaDescription:
+        "Underglow, a website concept for a fictional skin clinic, organized by skin depth, with a treatment finder, booking flow, motion and a style guide, designed in Figma.",
+      role: "Concept, design direction, prototype",
+      tools: "Figma, Claude",
+      year: "2026",
+      film: underglowFilm,
+      problem:
+        "People booking skin treatments usually get a list of names and prices. Little on the page explains what each treatment does, or why one costs more than another.",
+      idea: {
+        text: "I organized the whole site by depth. Five layers, from the surface down to the muscle, set the colors, the price list and the animation.",
+        layers: [
+          {
+            name: "Surface",
+            color: "#ccb7e8",
+            text: "What you see in the mirror",
+          },
+          { name: "Epidermis", color: "#b24a9b", text: "Tone and glow" },
+          { name: "Dermis", color: "#f48eb3", text: "Scars and firmness" },
+          { name: "Fat", color: "#f9cfe0", text: "Volume and shape" },
+          { name: "Muscle", color: "#c8336f", text: "Lines when you move" },
+        ],
+        page: {
+          src: "/images/underglow-desktop.png",
+          alt: "The full Underglow desktop homepage, from the layered skin hero down to the footer",
+          placeholder: "Home / Desktop, full page (PNG)",
+        },
+      },
+      finder: {
+        text: "Choose a concern and a probe moves down to the layer it sits in. The panel beside it then shows the treatment, how long the visit takes, the recovery time and the price.",
+        image: {
+          src: "/images/underglow-finder.png",
+          alt: "Treatment finder with a concern selected, the probe resting in the matching skin layer and the treatment details beside it",
+          placeholder: "Treatment finder close-up (PNG)",
+        },
+      },
+      motion: {
+        text: "The skin layers rise into place, then a line travels down and names each one. On this site, movement always means depth.",
+        frames: [
+          {
+            src: "/images/underglow-motion-1.jpg",
+            alt: "Opening frame: the skin layers begin to rise from the bottom of the hero",
+          },
+          {
+            src: "/images/underglow-motion-2.jpg",
+            alt: "The layers settle and a line starts to drop through them",
+          },
+          {
+            src: "/images/underglow-cover.jpg",
+            alt: "The line reaches the muscle, with a label on each layer it passed",
+          },
+        ],
+      },
+      booking: {
+        text: "Pick a day and a time, and the button updates to match, so you always know what you are about to book. A confirmation follows.",
+        image: {
+          src: "/images/underglow-booking.png",
+          alt: "Booking confirmation for a chosen day and time",
+          placeholder: "Booking confirmation close-up (PNG)",
+        },
+      },
+      mobile: {
+        text: "The same layers, finder and booking flow, sized for a phone.",
+        page: {
+          src: "/images/underglow-mobile.png",
+          alt: "Underglow homepage on a phone",
+          placeholder: "Home / Mobile, full page (PNG)",
+        },
+      },
+      styleGuide: {
+        text: "I documented the system in a style guide, so the site stays consistent as it grows. The text color pairs in it meet the 4.5 to 1 contrast guideline.",
+        topics: [
+          "Color",
+          "Type",
+          "Spacing",
+          "Buttons",
+          "Components",
+          "Illustration",
+          "Motion",
+          "Voice",
+        ],
+        page: {
+          src: "/images/underglow-style-guide.png",
+          alt: "The Underglow style guide, covering color, type, spacing, buttons, components, illustration, motion and voice",
+          placeholder: "Style guide, full page (PNG)",
+        },
+      },
+      prototypes: [
+        {
+          label: "Try the desktop prototype",
+          href: "https://www.figma.com/proto/GtDX05CTnSCx2eQkmaD4eJ/Underglow?node-id=6-2&starting-point-node-id=6%3A2&scaling=scale-down-width&hide-ui=1",
+        },
+        {
+          label: "Try the mobile prototype",
+          href: "https://www.figma.com/proto/GtDX05CTnSCx2eQkmaD4eJ/Underglow?node-id=7-1041&starting-point-node-id=7%3A1041&scaling=min-zoom&hide-ui=1",
+        },
+      ],
+      closing: {
+        label: "Like how this works?",
+        title: "Let's talk about your site.",
+      },
+      updated: "2026-12-19",
+    },
+  },
+  {
     slug: "hazardco",
     title: "HazardCo",
     description:
@@ -132,7 +307,7 @@ export const projects: Project[] = [
     description:
       "A full redesign I designed and built on my own in Elementor Pro: new look, new structure, and global styles that keep every page consistent as the site grows.",
     tags: ["Design", "Full build", "Elementor Pro", "Via agency"],
-    filters: ["build"],
+    filters: ["build", "design"],
     image: { src: "/images/kinsley.jpg", alt: "Kinsley Group website" },
     url: "https://kinsleygroup.com/",
   },
@@ -142,7 +317,7 @@ export const projects: Project[] = [
     description:
       "Designed and built in Squarespace for a construction management consultant in the Bahamas. One page covers the services, past projects and client testimonials, with a clear way to get in touch.",
     tags: ["Design", "Full build", "Squarespace", "Direct client"],
-    filters: ["build"],
+    filters: ["build", "design"],
     image: {
       src: "/images/dt-construction.jpg",
       alt: "DT Construction Consultants website",
@@ -158,3 +333,16 @@ export const caseStudies = projects.filter(
 export function getCaseStudy(slug: string) {
   return caseStudies.find((project) => project.slug === slug);
 }
+
+export const conceptStudies = projects.filter(
+  (project): project is ConceptProject => project.concept !== undefined,
+);
+
+export function getConceptStudy(slug: string) {
+  return conceptStudies.find((project) => project.slug === slug);
+}
+
+/** Every project with its own page under /work/. */
+export const studySlugs = [...caseStudies, ...conceptStudies].map(
+  ({ slug }) => slug,
+);
