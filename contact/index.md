@@ -14,5 +14,5 @@ A few details are enough. I'll come back with questions, a plan and a quote. No 
 ## What happens next
 
 - I read your message and reply, usually within minutes during my working hours.
-- We agree on scope, timeline and price, in writing.
+- We agree on scope, timeline and price, in writing. Anything outside that gets a quote first.
 - I start building on a staging site you can check anytime.

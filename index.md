@@ -31,7 +31,7 @@ One developer for the whole job, from first layout to the last redirect. No hand
 
 ## Process
 
-- **Scope**: A short call to agree what the site must do, what done looks like, the timeline and the price.
+- **Scope**: A short call to agree what the site must do, what done looks like, the timeline and the price. Anything new after that gets its own quote before I start it.
 - **Build**: I build on a private staging site, so you can click through real pages and give feedback as it takes shape.
 - **Launch**: Speed, SEO, redirects, forms and analytics are checked before go-live, so nothing breaks on day one.
 - **Look after**: Updates, backups, fixes and new pages when you need them. Plus a short guide so your team can edit with confidence.
