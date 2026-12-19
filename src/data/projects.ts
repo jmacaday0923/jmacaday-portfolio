@@ -209,7 +209,7 @@ export const projects: Project[] = [
         text: "Choose a concern and a probe moves down to the layer it sits in. The panel beside it then shows the treatment, how long the visit takes, the recovery time and the price.",
         image: {
           src: "/images/underglow-finder.png",
-          alt: "Treatment finder with a concern selected, the probe resting in the matching skin layer and the treatment details beside it",
+          alt: "Treatment finder with acne scars selected. The probe rests in the dermis, about 1.5 mm down, and the panel shows microneedling: 60 minutes, 1 to 3 days of redness, 3 to 6 visits, from $320.",
           placeholder: "Treatment finder close-up (PNG)",
         },
       },
@@ -234,7 +234,7 @@ export const projects: Project[] = [
         text: "Pick a day and a time, and the button updates to match, so you always know what you are about to book. A confirmation follows.",
         image: {
           src: "/images/underglow-booking.png",
-          alt: "Booking confirmation for a chosen day and time",
+          alt: "Booking: Thursday 14 at 10:15 AM is picked and the button reads Book Thursday at 10:15 AM. Beside it, the confirmation says You're booked in.",
           placeholder: "Booking confirmation close-up (PNG)",
         },
       },
