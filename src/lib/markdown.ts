@@ -154,18 +154,19 @@ ${list(contact.nextSteps)}
 `;
 
 export function caseStudyMarkdown({ title, url, caseStudy }: CaseStudyProject) {
-  const { feature, result, quote } = caseStudy;
+  const { feature, result, quote, links = [] } = caseStudy;
 
   return `
 # ${title}: ${caseStudy.title}
 
 ${caseStudy.intro}
-
+${caseStudy.notice ? `\n${caseStudy.notice}\n` : ""}
 ${list([
   `Role: ${caseStudy.role}`,
   `Stack: ${caseStudy.stack}`,
   `Market: ${caseStudy.market}`,
   `Live site: ${url}`,
+  ...links.map(({ label, href }) => `${label}: ${href}`),
   `Built by: ${site.name}, ${site.url}/`,
 ])}
 

@@ -59,6 +59,8 @@ export type ConceptStudy = {
 export type CaseStudy = {
   title: string;
   intro: string;
+  /** Shown under the intro when the project is a concept. */
+  notice?: string;
   metaDescription: string;
   role: string;
   stack: string;
@@ -70,6 +72,8 @@ export type CaseStudy = {
   gallery: ProjectImage[];
   result?: string;
   quote?: { text: string; name: string; role: string };
+  /** Links shown under the project details, such as the code. */
+  links?: { label: string; href: string }[];
   closing: { label: string; title: string };
   updated: string;
 };
@@ -317,6 +321,92 @@ export const projects: Project[] = [
         title: "Let's talk about your site.",
       },
       updated: "2026-12-19",
+    },
+  },
+  {
+    slug: "rated",
+    title: "Rated",
+    description:
+      "A safety gear store I built in WooCommerce and free Elementor. Shop by the job, see the safety standard on every product, and get trade prices or a quote. It scores 95 to 100 on Google PageSpeed.",
+    tags: ["Concept", "WooCommerce", "Elementor", "Custom dev"],
+    filters: ["build", "custom"],
+    image: {
+      src: "/images/rated.jpg",
+      alt: "Rated homepage: Gear rated for the job you're doing, over a photo of workers in hard hats and hi-vis",
+    },
+    url: "https://rated.johnmacaday.com/",
+    caseStudy: {
+      title: "A safety gear store you shop by the job, not the product.",
+      intro:
+        "People buying safety gear think about the work first: I'm cutting steel tomorrow, so what do I need? I built Rated around that. Pick the job, get the kit, and see the safety standard on every product. It runs on WooCommerce with free Elementor, and it's live.",
+      notice:
+        "This is a concept project. Rated is a fictional supplier, its products and prices are made up, and no payment is taken.",
+      metaDescription:
+        "Rated, a concept WooCommerce store for safety gear in New Zealand and Australia, built with WordPress, free Elementor and ACF. Shop by the job, trade prices and quote requests. PageSpeed 95 on phone, 100 on desktop.",
+      role: "Concept, design, build and launch",
+      stack: "WooCommerce, Elementor, ACF, Tailwind CSS",
+      market: "New Zealand and Australia",
+      cover: {
+        src: "/images/rated-cover.jpg",
+        alt: "Rated homepage: the headline Gear rated for the job you're doing, over a photo of two workers in hard hats and hi-vis",
+      },
+      brief:
+        "Most safety gear stores sort products by type: gloves on one page, glasses on another. That's not how people buy it. Someone kitting out a crew needs everything for the job, needs to know it passes the right standard, and often needs a trade price or a quote before they pay. I wanted a store that does all of that without a stack of paid plugins.",
+      built:
+        "A complete WooCommerce store: 17 products with sizes and stock, shipping for New Zealand and Australia, and GST. The home page is built in free Elementor with two widgets I wrote. Everything the store does lives in its own plugin, so the look can change without losing features, and Elementor Pro can be added later without a rebuild.",
+      feature: {
+        label: "Under the hood",
+        title: "What makes it work",
+        steps: [
+          {
+            title: "Pick the job, get the kit",
+            text: "Choose a job like roadwork or working at height. The kit for it appears with the main items ticked, and one button adds the lot to the cart. It still works with JavaScript turned off.",
+          },
+          {
+            title: "The standard on every product",
+            text: "Each product shows the AS/NZS standard it's tested to, like the stamp on real gear. The shop filters by job, type, standard and size without reloading the page.",
+          },
+          {
+            title: "Trade prices and quotes",
+            text: "Businesses apply for a trade account and see 15% off everywhere, from the shop to the checkout. Buyers can also send their cart as a quote request, saved as an order the team can follow up.",
+          },
+        ],
+      },
+      gallery: [
+        {
+          src: "/images/rated-finder.jpg",
+          alt: "The job finder with Roadwork near traffic picked: a roadwork photo, then the kit with a hard hat, glasses and earplugs ticked, each with its AS/NZS label",
+        },
+        {
+          src: "/images/rated-shop.jpg",
+          alt: "The shop filtered to Roadwork near traffic, showing 7 products, with the job and type of gear filters on the left",
+        },
+        {
+          src: "/images/rated-product.jpg",
+          alt: "Steel cap lace-up boot product page with the labels Tested to AS/NZS 2210.3 and 200 J toe cap, sizes UK 7 to 13 with UK 9 sold out",
+        },
+        {
+          src: "/images/rated-cart.jpg",
+          alt: "The cart with trade prices on: each item shows the normal price crossed out, the trade price and the saving",
+        },
+      ],
+      result:
+        "Rated is live on Hostinger. On Google PageSpeed it scores 95 on phone and 100 on desktop for performance, with 100 for accessibility and best practices on both. The code is public, along with a plain-language write-up of how each part was built.",
+      links: [
+        {
+          label: "See the code",
+          href: "https://github.com/jmacaday0923/rated-store",
+        },
+        {
+          label: "How it was built",
+          href: "https://github.com/jmacaday0923/rated-store/blob/main/docs/HOW-IT-WAS-BUILT.md",
+        },
+      ],
+      closing: {
+        label: "Selling online?",
+        title: "Let's talk about your store.",
+      },
+      updated: "2026-12-20",
     },
   },
   {

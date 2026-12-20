@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Info } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -67,7 +67,7 @@ export default async function CaseStudyPage({
   if (!project) notFound();
 
   const { title, caseStudy } = project;
-  const { cover, feature, gallery, result, quote, closing } = caseStudy;
+  const { cover, feature, gallery, result, quote, links, closing } = caseStudy;
   const hasOutcome = Boolean(result || quote);
 
   return (
@@ -82,13 +82,43 @@ export default async function CaseStudyPage({
           All work
         </Link>
         <header className="mt-5 mb-10">
-          <SectionLabel>Case study · {title}</SectionLabel>
+          <SectionLabel>
+            {caseStudy.notice ? "Concept" : "Case study"} · {title}
+          </SectionLabel>
           <h1 className="mt-5 max-w-[760px] text-title">{caseStudy.title}</h1>
           <p className="mt-6 max-w-[710px] text-lead text-secondary">
             {caseStudy.intro}
           </p>
+          {caseStudy.notice && (
+            <p className="mt-6 inline-flex max-w-[710px] items-start gap-2.5 rounded-2xl border border-line-card bg-card px-4 py-3 text-[15px] text-secondary">
+              <Info
+                aria-hidden
+                size={18}
+                className="mt-0.5 shrink-0 text-accent"
+              />
+              {caseStudy.notice}
+            </p>
+          )}
         </header>
         <ProjectMeta project={project} />
+        {links && (
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex items-center gap-1.5 py-1.5 text-[15px] font-medium text-accent transition-colors hover:text-accent-hover"
+                >
+                  {link.label}
+                  <ArrowUpRight aria-hidden size={16} />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         <Image
           src={cover.src}
           alt={cover.alt}

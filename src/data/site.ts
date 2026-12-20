@@ -76,7 +76,7 @@ export const proofPoints = [
   { value: "4 countries", text: "NZ, Australia, the USA and Ireland" },
   {
     value: "100 / 99",
-    text: "PageSpeed on phone and desktop for my latest build",
+    text: "PageSpeed on phone and desktop for my Underglow build",
   },
 ];
 
