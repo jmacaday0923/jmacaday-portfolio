@@ -1,6 +1,6 @@
 # Rated: A safety gear store you shop by the job, not the product.
 
-People buying safety gear think about the work first: I'm cutting steel tomorrow, so what do I need? I built Rated around that. Pick the job, get the kit, and see the safety standard on every product. It runs on WooCommerce with free Elementor, and it's live.
+People buying safety gear think about the work first: I'm cutting steel tomorrow, so what do I need? I built Rated around that. Pick the job, get the kit, and see the safety standard on every product. It runs on WooCommerce with Elementor, and it's live.
 
 This is a concept project. Rated is a fictional supplier, its products and prices are made up, and no payment is taken.
 
@@ -18,7 +18,7 @@ Most safety gear stores sort products by type: gloves on one page, glasses on an
 
 ## What I built
 
-A complete WooCommerce store: 17 products with sizes and stock, shipping for New Zealand and Australia, and GST. The home page is built in free Elementor with two widgets I wrote. Everything the store does lives in its own plugin, so the look can change without losing features, and Elementor Pro can be added later without a rebuild.
+A complete WooCommerce store: 17 products with sizes and stock, shipping for New Zealand and Australia, and GST. The home page is built in Elementor with two widgets I wrote. Everything the store does lives in its own plugin, so the look can change without losing features, and Elementor Pro can be added later without a rebuild.
 
 ## What makes it work
 

@@ -53,7 +53,7 @@ Covers: Color, Type, Spacing, Buttons, Components, Illustration, Motion, Voice.
 
 The design didn't stop in Figma. I built the same site two ways, so you can compare them. Both are live, and the code is public.
 
-- **WordPress + Elementor** (https://underglow-wp.johnmacaday.com/): For a clinic that wants to edit everything itself. Prices live in WordPress, and the page is built in free Elementor, with five widgets I wrote for the illustration, finder and booking form. No Pro license to renew. PageSpeed 100 on phone, 99 on desktop. Code: https://github.com/jmacaday0923/underglow-wp. How it was built: https://github.com/jmacaday0923/underglow-wp/blob/main/docs/HOW-IT-WAS-BUILT.md
+- **WordPress + Elementor** (https://underglow-wp.johnmacaday.com/): For a clinic that wants to edit everything itself. Prices live in WordPress, and the page is built in Elementor, with five widgets I wrote for the illustration, finder and booking form. No Pro license to renew. PageSpeed 100 on phone, 99 on desktop. Code: https://github.com/jmacaday0923/underglow-wp. How it was built: https://github.com/jmacaday0923/underglow-wp/blob/main/docs/HOW-IT-WAS-BUILT.md
 - **Next.js** (https://underglow.johnmacaday.com/): For the fastest site possible. It's built into plain files, so there's no server code to patch and hosting costs very little. PageSpeed 100 on phone, 99 on desktop. Code: https://github.com/jmacaday0923/underglow-next. How it was built: https://github.com/jmacaday0923/underglow-next/blob/main/docs/HOW-IT-WAS-BUILT.md
 
 The two are connected. Change a price in WordPress, and the Next.js site rebuilds itself with the new price a couple of minutes later.
