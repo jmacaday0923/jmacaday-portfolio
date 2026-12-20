@@ -290,7 +290,7 @@ export const projects: Project[] = [
             host: "underglow-wp.johnmacaday.com",
             repo: "https://github.com/jmacaday0923/underglow-wp",
             docs: "https://github.com/jmacaday0923/underglow-wp/blob/main/docs/HOW-IT-WAS-BUILT.md",
-            text: "For a clinic that wants to edit everything itself. Prices live in WordPress, and the page is built in free Elementor, with five widgets I wrote for the illustration, finder and booking form. No Pro license to renew.",
+            text: "For a clinic that wants to edit everything itself. Prices live in WordPress, and the page is built in Elementor, with five widgets I wrote for the illustration, finder and booking form. No Pro license to renew.",
             scores: "PageSpeed 100 on phone, 99 on desktop",
           },
           {
@@ -327,7 +327,7 @@ export const projects: Project[] = [
     slug: "rated",
     title: "Rated",
     description:
-      "A safety gear store I built in WooCommerce and free Elementor. Shop by the job, see the safety standard on every product, and get trade prices or a quote. It scores 95 to 100 on Google PageSpeed.",
+      "A safety gear store I built in WooCommerce and Elementor. Shop by the job, see the safety standard on every product, and get trade prices or a quote. It scores 95 to 100 on Google PageSpeed.",
     tags: ["Concept", "WooCommerce", "Elementor", "Custom dev"],
     filters: ["build", "custom"],
     image: {
@@ -338,11 +338,11 @@ export const projects: Project[] = [
     caseStudy: {
       title: "A safety gear store you shop by the job, not the product.",
       intro:
-        "People buying safety gear think about the work first: I'm cutting steel tomorrow, so what do I need? I built Rated around that. Pick the job, get the kit, and see the safety standard on every product. It runs on WooCommerce with free Elementor, and it's live.",
+        "People buying safety gear think about the work first: I'm cutting steel tomorrow, so what do I need? I built Rated around that. Pick the job, get the kit, and see the safety standard on every product. It runs on WooCommerce with Elementor, and it's live.",
       notice:
         "This is a concept project. Rated is a fictional supplier, its products and prices are made up, and no payment is taken.",
       metaDescription:
-        "Rated, a concept WooCommerce store for safety gear in New Zealand and Australia, built with WordPress, free Elementor and ACF. Shop by the job, trade prices and quote requests. PageSpeed 95 on phone, 100 on desktop.",
+        "Rated, a concept WooCommerce store for safety gear in New Zealand and Australia, built with WordPress, Elementor and ACF. Shop by the job, trade prices and quote requests. PageSpeed 95 on phone, 100 on desktop.",
       role: "Concept, design, build and launch",
       stack: "WooCommerce, Elementor, ACF, Tailwind CSS",
       market: "New Zealand and Australia",
@@ -353,7 +353,7 @@ export const projects: Project[] = [
       brief:
         "Most safety gear stores sort products by type: gloves on one page, glasses on another. That's not how people buy it. Someone kitting out a crew needs everything for the job, needs to know it passes the right standard, and often needs a trade price or a quote before they pay. I wanted a store that does all of that without a stack of paid plugins.",
       built:
-        "A complete WooCommerce store: 17 products with sizes and stock, shipping for New Zealand and Australia, and GST. The home page is built in free Elementor with two widgets I wrote. Everything the store does lives in its own plugin, so the look can change without losing features, and Elementor Pro can be added later without a rebuild.",
+        "A complete WooCommerce store: 17 products with sizes and stock, shipping for New Zealand and Australia, and GST. The home page is built in Elementor with two widgets I wrote. Everything the store does lives in its own plugin, so the look can change without losing features, and Elementor Pro can be added later without a rebuild.",
       feature: {
         label: "Under the hood",
         title: "What makes it work",
