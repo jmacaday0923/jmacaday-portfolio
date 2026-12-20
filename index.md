@@ -9,7 +9,7 @@ I'm John, a web developer with 7+ years of building, fixing and speeding up Word
 - 7+ years: building and maintaining websites
 - 10–20+: WordPress sites looked after at once
 - 4 countries: NZ, Australia, the USA and Ireland
-- 100 / 99: PageSpeed on phone and desktop for my latest build
+- 100 / 99: PageSpeed on phone and desktop for my Underglow build
 
 ## Services
 
@@ -24,6 +24,7 @@ One developer for the whole job, from first layout to the last redirect. No hand
 
 - [Applied Instruments](https://johnmacaday.com/work/applied-instruments/index.md): I built the whole site. Its live product filter combines categories and tags on a custom product type, so buyers narrow the catalogue in a few clicks.
 - [Underglow](https://johnmacaday.com/work/underglow/index.md): A skin clinic site I designed in Figma, then built twice: once in WordPress with Elementor, once in Next.js. Both are live and score 99 to 100 on Google PageSpeed.
+- [Rated](https://johnmacaday.com/work/rated/index.md): A safety gear store I built in WooCommerce and free Elementor. Shop by the job, see the safety standard on every product, and get trade prices or a quote. It scores 95 to 100 on Google PageSpeed.
 - [HazardCo](https://hazardco.com/nz/): Helped turn a NZ-only site into a multisite that launched Australia while protecting rankings. Built the GA4 and Salesforce link behind free-trial signups, and fixed the issues a full crawl audit found.
 - [Rangitoto College](https://www.rangitoto.school.nz/): New Zealand's largest secondary school. Homepage blocks built with ACF, custom post types, and a feed that fills the monthly Mailchimp newsletter on its own. Staff just hit send.
 - [Kinsley Group](https://kinsleygroup.com/): A full redesign I designed and built on my own in Elementor Pro: new look, new structure, and global styles that keep every page consistent as the site grows.
