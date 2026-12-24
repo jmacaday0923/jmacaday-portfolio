@@ -7,13 +7,19 @@ import {
   about,
   contact,
   hero,
+  internalTools,
+  problemsFixed,
   proofPoints,
   services,
   site,
   workProcess,
+  type Step,
 } from "@/data/site";
 
 const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
+
+const stepList = (steps: Step[]) =>
+  list(steps.map(({ title, text }) => `**${title}**: ${text}`));
 
 const summary = `${site.name} is a freelance WordPress developer based in ${site.location}.`;
 
@@ -102,9 +108,17 @@ ${serviceList}
 
 ${projectList}
 
+## ${problemsFixed.title}
+
+${stepList(problemsFixed.items)}
+
+## ${internalTools.title}
+
+${stepList(internalTools.items)}
+
 ## Process
 
-${list(workProcess.steps.map(({ title, text }) => `**${title}**: ${text}`))}
+${stepList(workProcess.steps)}
 
 ## About
 
@@ -180,7 +194,7 @@ ${caseStudy.built}
 
 ## ${feature.title}
 
-${list(feature.steps.map((step) => `**${step.title}**: ${step.text}`))}
+${stepList(feature.steps)}
 ${result ? `\n## The result\n\n${result}\n` : ""}${
     quote ? `\n> ${quote.text}\n>\n> ${quote.name}, ${quote.role}\n` : ""
   }`;
