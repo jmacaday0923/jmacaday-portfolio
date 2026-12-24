@@ -124,7 +124,7 @@ export const services = {
 
 export const work = {
   label: "Selected work",
-  title: "Live client sites, and one concept I built from start to finish.",
+  title: "Live client sites, and two concepts I built from start to finish.",
 };
 
 export const problemsFixed: Highlights = {
