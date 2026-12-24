@@ -3,6 +3,7 @@ import {
   Gauge,
   PanelsTopLeft,
   Route,
+  Server,
   type LucideIcon,
 } from "lucide-react";
 
@@ -29,13 +30,13 @@ export const site = {
   location: "Quezon City, Philippines",
   address: { locality: "Quezon City", country: "PH" },
   areaServed: ["New Zealand", "Australia", "United States", "Ireland"],
-  hours: "10 AM to 7 PM AEST, US overlap on request",
+  hours: "Australian business hours, US overlap on request",
 
   email: "info@johnmacaday.com",
   githubUrl: "https://github.com/jmacaday0923",
   resumeUrl: "/resume.pdf",
 
-  updated: "2026-12-19",
+  updated: "2026-12-24",
 };
 
 export const cta = { label: "Start a project", href: "/contact" };
@@ -90,7 +91,7 @@ export const services = {
       icon: PanelsTopLeft,
       title: "WordPress builds",
       text: "New sites and full rebuilds, from your Figma file or from scratch. Moving off Wix, GoDaddy or Squarespace too.",
-      tools: "Elementor Pro · Divi · ACF · Figma to WP",
+      tools: "Elementor Pro · Divi · WPBakery · ACF · Figma to WP",
     },
     {
       icon: CodeXml,
@@ -109,6 +110,12 @@ export const services = {
       title: "Automations",
       text: "Forms that land in your CRM, follow-up emails and texts that send themselves, and fewer jobs done by hand.",
       tools: "Zapier · HubSpot · Mailchimp · Python",
+    },
+    {
+      icon: Server,
+      title: "Hosting and site care",
+      text: "I look after 10 to 20+ live sites: updates, backups, security, speed and uptime checks. Python scripts do the repeat work across many sites.",
+      tools: "cPanel · Cloudways · WP-CLI · Python",
     },
   ] satisfies Service[],
 };
@@ -159,7 +166,8 @@ export const about = {
         "WordPress",
         "Elementor Pro",
         "Divi",
-        "ACF",
+        "WPBakery",
+        "ACF Pro",
         "WooCommerce",
         "Figma",
       ],
@@ -175,6 +183,22 @@ export const about = {
         "Python",
         "MySQL",
         "Git",
+        "Claude",
+      ],
+    },
+    {
+      title: "Host and deploy",
+      tools: [
+        "cPanel",
+        "Cloudways",
+        "SiteGround",
+        "WP Engine",
+        "DigitalOcean",
+        "AWS",
+        "WP-CLI",
+        "Git deployment",
+        "Linux",
+        "Docker (basic)",
       ],
     },
     {

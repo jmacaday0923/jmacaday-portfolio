@@ -117,7 +117,14 @@ export const projects: Project[] = [
     title: "Applied Instruments",
     description:
       "I built the whole site. Its live product filter combines categories and tags on a custom product type, so buyers narrow the catalogue in a few clicks.",
-    tags: ["Full build", "Custom dev", "New Zealand", "Via agency"],
+    tags: [
+      "Full build",
+      "Custom dev",
+      "WPBakery",
+      "ACF Pro",
+      "New Zealand",
+      "Via agency",
+    ],
     filters: ["build", "custom"],
     image: {
       src: "/images/applied-instruments.jpg",
@@ -131,7 +138,7 @@ export const projects: Project[] = [
       metaDescription:
         "How I built the Applied Instruments WordPress site, with a live product filter that combines categories and tags on a custom post type.",
       role: "Full site build, via agency",
-      stack: "WordPress, PHP, JavaScript",
+      stack: "WordPress, WPBakery, ACF Pro, PHP, JavaScript",
       market: "New Zealand",
       cover: {
         src: "/images/applied-cover.jpg",
@@ -173,7 +180,7 @@ export const projects: Project[] = [
         label: "Need something like this?",
         title: "Let's talk about your catalogue.",
       },
-      updated: "2026-12-12",
+      updated: "2026-12-24",
     },
   },
   {
@@ -414,7 +421,14 @@ export const projects: Project[] = [
     title: "HazardCo",
     description:
       "Helped turn a NZ-only site into a multisite that launched Australia while protecting rankings. Built the GA4 and Salesforce link behind free-trial signups, and fixed the issues a full crawl audit found.",
-    tags: ["Custom dev", "SEO & speed", "NZ + AU", "Via agency"],
+    tags: [
+      "Custom dev",
+      "SEO & speed",
+      "WPBakery",
+      "ACF Pro",
+      "NZ + AU",
+      "Via agency",
+    ],
     filters: ["custom", "seo"],
     image: { src: "/images/hazardco.jpg", alt: "HazardCo website" },
     url: "https://hazardco.com/nz/",
@@ -424,7 +438,14 @@ export const projects: Project[] = [
     title: "Rangitoto College",
     description:
       "New Zealand's largest secondary school. Homepage blocks built with ACF, custom post types, and a feed that fills the monthly Mailchimp newsletter on its own. Staff just hit send.",
-    tags: ["Custom dev", "Automation", "Education", "Via agency"],
+    tags: [
+      "Custom dev",
+      "Automation",
+      "WPBakery",
+      "ACF Pro",
+      "Education",
+      "Via agency",
+    ],
     filters: ["custom", "seo"],
     image: { src: "/images/rangitoto.jpg", alt: "Rangitoto College website" },
     url: "https://www.rangitoto.school.nz/",

@@ -43,7 +43,7 @@ export default function AboutPage() {
         <h2 id="tools-title" className="text-section lg:text-[40px]">
           {about.toolsTitle}
         </h2>
-        <ToolGroups heading="h3" className="mt-9 md:grid-cols-3 md:gap-10" />
+        <ToolGroups heading="h3" className="mt-9 md:grid-cols-2 md:gap-10" />
       </Section>
       <CtaBand />
     </PageShell>

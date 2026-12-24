@@ -15,7 +15,7 @@ export function Services() {
         />
         <p className="text-muted">{services.note}</p>
       </div>
-      <ul className="reveal grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      <ul className="reveal grid gap-5 md:grid-cols-2 xl:grid-cols-6">
         {services.items.map((service) => (
           <ServiceCard key={service.title} {...service} />
         ))}
