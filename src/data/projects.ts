@@ -432,6 +432,69 @@ export const projects: Project[] = [
     filters: ["custom", "seo"],
     image: { src: "/images/hazardco.jpg", alt: "HazardCo website" },
     url: "https://hazardco.com/nz/",
+    caseStudy: {
+      title: "Taking a New Zealand site to Australia, with its rankings in mind.",
+      intro:
+        "HazardCo gives builders and trade businesses a health and safety system. Working through an agency, I helped turn its New Zealand site into a multisite for the Australian launch, linked free trial signups to Google Analytics and Salesforce, and fixed what a full crawl audit found.",
+      metaDescription:
+        "How I helped HazardCo launch in Australia on a WordPress multisite, linked free trial signups to GA4 and Salesforce, and fixed pages that were not indexed.",
+      role: "Custom development and technical SEO, via agency",
+      stack: "WordPress multisite, WPBakery, ACF Pro, GA4, Salesforce",
+      market: "New Zealand and Australia",
+      cover: {
+        src: "/images/hazardco-cover.jpg",
+        alt: "The HazardCo New Zealand and Australian homepages side by side, each with its own free trial form",
+      },
+      brief:
+        "HazardCo had one website, built for New Zealand, and wanted to launch in Australia without putting its search rankings at risk. The team also wanted campaigns based on the pages people visited before they started a free trial. And some pages were not being indexed by Google.",
+      built:
+        "I helped move the site to a WordPress multisite, so each country has its own site. I built the link between free trial signups, GA4 and Salesforce. Then I worked through the crawl audit: I linked orphan pages, replaced placeholder menu links, reduced oversized images and built a custom accessible sitemap page.",
+      feature: {
+        label: "Under the hood",
+        title: "How a signup connects to the pages behind it",
+        steps: [
+          {
+            title: "Remember the visitor",
+            text: "A cookie keeps the visitor's Google ID, the same ID that Google Analytics uses to group their page views.",
+          },
+          {
+            title: "Save it with the signup",
+            text: "When someone starts a free trial, a custom plugin saves that ID along with their details.",
+          },
+          {
+            title: "Build better campaigns",
+            text: "With the ID linking GA4 and Salesforce, HazardCo could build campaigns from the pages each person visited most.",
+          },
+        ],
+      },
+      gallery: [
+        {
+          src: "/images/hazardco-signup.jpg",
+          alt: "The HazardCo free trial form, asking for name, email, company, phone number and type of business",
+        },
+        {
+          src: "/images/hazardco-sitemap.jpg",
+          alt: "The HazardCo sitemap page, listing links to its pages and posts in two columns",
+        },
+      ],
+      result:
+        "HazardCo has separate New Zealand and Australian sites, and both are live. Each has a sitemap page that gives visitors and search engines a plain link to its pages and posts.",
+      links: [
+        {
+          label: "Visit the Australian site",
+          href: "https://www.hazardco.com/au/",
+        },
+        {
+          label: "See the sitemap page",
+          href: "https://www.hazardco.com/nz/sitemap/",
+        },
+      ],
+      closing: {
+        label: "Launching in a new country?",
+        title: "Let's talk about your site.",
+      },
+      updated: "2026-12-24",
+    },
   },
   {
     slug: "rangitoto-college",
