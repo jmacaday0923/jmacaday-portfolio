@@ -511,6 +511,81 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "fence-price-calculator",
+    title: "Fence Price Calculator",
+    description:
+      "A WordPress plugin that answers \"how much?\" on the spot. Customers pick a fence, see a rough price and send it as an enquiry. The owner sets the prices.",
+    tags: ["Own project", "Custom plugin", "PHP", "JavaScript"],
+    filters: ["custom"],
+    image: {
+      src: "/images/fence-calculator.jpg",
+      alt: "The price calculator on a demo site: a picket fence with a gate, drawn next to a person, with a rough price of $1,750 to $2,500",
+    },
+    url: "https://github.com/jmacaday0923/fence-price-calculator",
+    caseStudy: {
+      title: "A rough price before anyone picks up the phone.",
+      intro:
+        "Customers pick a fence, a height and a length, and see a price range that changes with every choice. If it looks right, they send it. The owner gets an enquiry with the details already filled in, and can change any price in WordPress without touching code.",
+      notice:
+        "This is my own project, not client work. Post & Paling, the fencing company in the demo, is made up, and so are its prices.",
+      metaDescription:
+        "A WordPress plugin I built that shows customers a rough price for a fence, draws it to scale and sends the owner an enquiry. The owner sets every price.",
+      role: "Idea, design, build and testing",
+      stack: "PHP, JavaScript, WordPress blocks, REST API, Playwright",
+      market: "A demo site for a made-up fencing company",
+      ownTool: true,
+      cover: {
+        src: "/images/fence-calculator-cover.jpg",
+        alt: "A 1.8 metre slat fence with a side gate and a driveway gate, drawn next to a person, above the choices and a rough price of $6,500 to $9,050",
+      },
+      brief:
+        "\"How much will it cost?\" is often a customer's first question, and many trade websites only answer with a contact form. I wanted a plugin that gives an honest range straight away, makes clear it isn't a quote, and leaves the owner in charge of the prices.",
+      built:
+        "A plugin with its own block, so it can go on any page. It counts the type of fence, height, length, gates, taking away an old fence and sloping ground. It also draws the fence to scale next to a person, so 1.8 metres means something. The owner can add or remove fences, heights and gates, and sees an example price change while typing.",
+      feature: {
+        label: "Under the hood",
+        title: "Three things it has to get right",
+        steps: [
+          {
+            title: "A price you can trust",
+            text: "The browser works out the price so it changes at once. The server then works it out again before saving, so nobody can send in a price they made up.",
+          },
+          {
+            title: "No lost enquiries",
+            text: "Each enquiry is saved in WordPress before the email goes out. If the email fails, the enquiry is still there, with a note telling the owner it wasn't sent.",
+          },
+          {
+            title: "Easy on a phone",
+            text: "On a small screen the price stays at the bottom while you choose, so you never scroll to see what changed. It works with a keyboard too.",
+          },
+        ],
+      },
+      gallery: [
+        {
+          src: "/images/fence-calculator-prices.jpg",
+          alt: "The owner's price screen in WordPress, with a table of fence types, a table of heights and an example price next to the Save button",
+        },
+        {
+          src: "/images/fence-calculator-enquiry.jpg",
+          alt: "A sample enquiry in WordPress, listing the fence, height, length, gates, price shown and the customer's message",
+        },
+      ],
+      result:
+        "All 51 automated checks pass, using the calculator as a customer and as the owner. One of them prices 1,000 random fences in the browser and on the server, and every price matches. It's a demo for now, and no fencing company uses it yet. The same idea would suit other trades that price by size, such as painting, paving or cleaning.",
+      links: [
+        {
+          label: "Try it in your browser",
+          href: "https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jmacaday0923/fence-price-calculator/main/blueprint.json",
+        },
+      ],
+      closing: {
+        label: "Do customers keep asking how much?",
+        title: "Let's build your calculator.",
+      },
+      updated: "2026-12-25",
+    },
+  },
+  {
     slug: "hazardco",
     title: "HazardCo",
     description:
