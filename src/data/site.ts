@@ -181,6 +181,7 @@ export const about = {
   title: "I like owning the technical side, so you don't have to.",
   paragraphs: [
     "I have a BS in Computer Science and years of agency work alongside designers, QA and project managers. I've scoped projects, advised on what's realistic to build, and led small dev teams.",
+    "I also spent a year at KodeGo, teaching full-stack web development to beginners and career shifters.",
     "Today I work remotely from Quezon City, during Australia and New Zealand business hours, with overlap for US clients. During my working hours I usually reply within minutes.",
   ],
   toolsTitle: "Tools I work with",
