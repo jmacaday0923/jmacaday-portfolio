@@ -7,7 +7,7 @@ import { WorkFilter } from "./WorkFilter";
 
 export function Work() {
   return (
-    <Section id="work" labelledBy="work-title" alt>
+    <Section id="work" labelledBy="work-title">
       <WorkFilter
         heading={
           <SectionHeading

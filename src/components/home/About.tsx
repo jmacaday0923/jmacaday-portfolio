@@ -8,7 +8,6 @@ export function About() {
     <Section
       id="about"
       labelledBy="about-title"
-      alt
       className="grid gap-14 lg:grid-cols-2 lg:gap-16"
     >
       <div className="reveal">

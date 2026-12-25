@@ -5,7 +5,7 @@ import { stepNumber } from "@/lib/step-number";
 
 export function Process() {
   return (
-    <Section id="process" labelledBy="process-title">
+    <Section id="process" labelledBy="process-title" alt>
       <SectionHeading
         id="process-title"
         label={workProcess.label}

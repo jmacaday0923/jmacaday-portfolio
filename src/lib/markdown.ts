@@ -5,10 +5,9 @@ import {
 } from "@/data/projects";
 import {
   about,
+  behindTheScenes,
   contact,
   hero,
-  internalTools,
-  problemsFixed,
   proofPoints,
   services,
   site,
@@ -98,23 +97,19 @@ ${hero.text}
 
 ${experience}
 
+## Selected work
+
+${projectList}
+
 ## Services
 
 ${services.title} ${services.note}
 
 ${serviceList}
 
-## Selected work
+## ${behindTheScenes.title}
 
-${projectList}
-
-## ${problemsFixed.title}
-
-${stepList(problemsFixed.items)}
-
-## ${internalTools.title}
-
-${stepList(internalTools.items)}
+${stepList(behindTheScenes.items)}
 
 ## Process
 

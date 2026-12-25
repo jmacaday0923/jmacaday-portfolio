@@ -18,7 +18,13 @@ export type Service = {
 
 export type Step = { title: string; text: string };
 
-export type Highlights = { label: string; title: string; items: Step[] };
+export type Highlight = Step & { link?: NavLink };
+
+export type Highlights = {
+  label: string;
+  title: string;
+  items: Highlight[];
+};
 
 export type ToolGroup = { title: string; tools: string[] };
 
@@ -128,28 +134,18 @@ export const work = {
     "Live client sites, plus two concepts and a tool I built from start to finish.",
 };
 
-export const problemsFixed: Highlights = {
-  label: "Troubleshooting",
-  title: "Problems I've fixed",
+export const behindTheScenes: Highlights = {
+  label: "Behind the scenes",
+  title: "Fixes and internal tools",
   items: [
     {
       title: "HazardCo pages were not indexed",
       text: "An audit showed orphan pages and placeholder menu links. I fixed the internal links, replaced the placeholders and built a custom accessible sitemap.",
+      link: { label: "Read the case study", href: "/work/hazardco/" },
     },
-    {
-      title: "HazardCo free trial signups",
-      text: "A cookie and a custom plugin saved each visitor's Google ID with the signup, for GA4 and Salesforce campaigns.",
-    },
-  ],
-};
-
-export const internalTools: Highlights = {
-  label: "Behind the scenes",
-  title: "Internal tools",
-  items: [
     {
       title: "Meeting reminder system",
-      text: "Built with HubSpot workflows, Zapier and text messages.",
+      text: "Reminds clients about their meetings automatically. Built with HubSpot workflows, Zapier and text messages.",
     },
   ],
 };

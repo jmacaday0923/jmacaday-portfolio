@@ -8,12 +8,7 @@ import { Services } from "@/components/home/Services";
 import { Work } from "@/components/home/Work";
 import { PageShell } from "@/components/layout/PageShell";
 import { JsonLd } from "@/components/JsonLd";
-import {
-  homeNavLinks,
-  internalTools,
-  problemsFixed,
-  site,
-} from "@/data/site";
+import { behindTheScenes, homeNavLinks, site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import { homeStructuredData } from "@/lib/structured-data";
 
@@ -28,10 +23,9 @@ export default function HomePage() {
       <JsonLd data={homeStructuredData} />
       <Hero />
       <ProofStrip />
-      <Services />
       <Work />
-      <HighlightSection id="problems-fixed" content={problemsFixed} />
-      <HighlightSection id="internal-tools" content={internalTools} alt />
+      <Services />
+      <HighlightSection id="behind-the-scenes" content={behindTheScenes} />
       <Process />
       <About />
       <CtaBand />

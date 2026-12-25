@@ -5,7 +5,7 @@ import { ServiceCard } from "./ServiceCard";
 
 export function Services() {
   return (
-    <Section id="services" labelledBy="services-title">
+    <Section id="services" labelledBy="services-title" alt>
       <div className="reveal mb-12 grid gap-6 lg:grid-cols-[1fr_380px] lg:items-end lg:gap-20">
         <SectionHeading
           id="services-title"
