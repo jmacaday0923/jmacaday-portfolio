@@ -69,7 +69,7 @@ The card links to the live site.
 
 ### Add a case study
 
-Give the project a `caseStudy` object, using Applied Instruments as the template. The next build creates `/work/new-client/`, adds it to the sitemap and points the card at it. `result`, `quote` and `video` are optional. For a tool instead of a website, set `ownTool`, as Rollcheck does. Set `updated` to the date you last changed it. TypeScript flags any other missing field.
+Give the project a `caseStudy` object, using Applied Instruments as the template. The next build creates `/work/new-client/`, adds it to the sitemap and points the card at it. `result`, `quote` and `video` are optional. For a tool instead of a website, set `ownTool`, as Rollcheck does. The build crops the cover to 1200 × 630 for link previews. A concept sets its own `shareImage`. Set `updated` to the date you last changed it. TypeScript flags any other missing field.
 
 ## Search and AI visibility
 

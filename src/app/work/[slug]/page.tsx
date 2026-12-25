@@ -37,6 +37,7 @@ export async function generateMetadata({
       title: `${concept.title} concept case study`,
       description: concept.concept.metaDescription,
       path: `/work/${slug}/`,
+      cover: concept.concept.shareImage,
     });
   }
 
@@ -47,6 +48,7 @@ export async function generateMetadata({
     title: `${project.title} case study`,
     description: project.caseStudy.metaDescription,
     path: `/work/${slug}/`,
+    cover: project.caseStudy.cover,
   });
 }
 

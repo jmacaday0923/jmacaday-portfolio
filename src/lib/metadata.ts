@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
+import type { ProjectImage } from "@/data/projects";
 import { site } from "@/data/site";
 
-type PageMetadata = { title?: string; description: string; path: string };
+type PageMetadata = {
+  title?: string;
+  description: string;
+  path: string;
+  cover?: ProjectImage;
+};
 
 export function pageMetadata({
   title,
   description,
   path,
+  cover,
 }: PageMetadata): Metadata {
   const shareTitle = title ? `${title} | ${site.name}` : site.title;
   const image = {
-    url: "/images/og.png",
+    url: cover
+      ? cover.src.replace(/\.\w+$/, "-share.jpg")
+      : "/images/og.png",
     width: 1200,
     height: 630,
-    alt: `${site.name}, ${site.jobTitle}`,
+    alt: cover?.alt ?? `${site.name}, ${site.jobTitle}`,
   };
 
   return {

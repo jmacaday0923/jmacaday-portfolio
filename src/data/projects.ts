@@ -38,6 +38,8 @@ export type ConceptStudy = {
   role: string;
   tools: string;
   year: string;
+  /** Used in link previews. */
+  shareImage: ProjectImage;
   film: ProjectFilm;
   problem: string;
   idea: {
@@ -211,6 +213,10 @@ export const projects: Project[] = [
       role: "Design, build and launch",
       tools: "Figma, WordPress, Elementor, ACF, Next.js, Claude",
       year: "2026",
+      shareImage: {
+        src: "/images/underglow-motion-2.jpg",
+        alt: "Underglow homepage: the headline Good skin work starts below the surface, above an illustration of skin layers",
+      },
       film: underglowFilm,
       problem:
         "People booking skin treatments usually get a list of names and prices. Little on the page explains what each treatment does, or why one costs more than another.",
