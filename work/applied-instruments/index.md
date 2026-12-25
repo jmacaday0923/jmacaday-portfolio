@@ -3,7 +3,7 @@
 I built the whole site for Applied Instruments in New Zealand, working through an agency. The centrepiece is a live product filter that lets visitors find the right instrument without digging through menus.
 
 - Role: Full site build, via agency
-- Stack: WordPress, PHP, JavaScript
+- Stack: WordPress, WPBakery, ACF Pro, PHP, JavaScript
 - Market: New Zealand
 - Live site: https://appliedinstruments.co.nz/
 - Built by: John Macaday, https://johnmacaday.com/

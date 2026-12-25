@@ -7,7 +7,7 @@ A few details are enough. I'll come back with questions, a plan and a quote. No 
 - Project form: https://johnmacaday.com/contact/
 - Email: info@johnmacaday.com
 - Location: Quezon City, Philippines
-- Hours: 10 AM to 7 PM AEST, US overlap on request
+- Hours: Australian business hours, US overlap on request
 - GitHub: https://github.com/jmacaday0923
 - Resume: https://johnmacaday.com/resume.pdf
 
