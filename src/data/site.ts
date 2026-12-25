@@ -38,7 +38,7 @@ export const site = {
   githubUrl: "https://github.com/jmacaday0923",
   resumeUrl: "/resume.pdf",
 
-  updated: "2026-12-24",
+  updated: "2026-12-25",
 };
 
 export const cta = { label: "Start a project", href: "/contact" };
@@ -124,7 +124,8 @@ export const services = {
 
 export const work = {
   label: "Selected work",
-  title: "Live client sites, and two concepts I built from start to finish.",
+  title:
+    "Live client sites, plus two concepts and a tool I built from start to finish.",
 };
 
 export const problemsFixed: Highlights = {

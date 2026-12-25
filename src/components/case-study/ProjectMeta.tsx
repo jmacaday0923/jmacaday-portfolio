@@ -10,8 +10,10 @@ export function ProjectMeta({ project }: { project: CaseStudyProject }) {
     <dl className="grid gap-x-6 gap-y-7 border-t border-line-card pt-8 sm:grid-cols-2 lg:grid-cols-4">
       <MetaItem term="My role">{caseStudy.role}</MetaItem>
       <MetaItem term="Stack">{caseStudy.stack}</MetaItem>
-      <MetaItem term="Market">{caseStudy.market}</MetaItem>
-      <MetaItem term="Live site">
+      <MetaItem term={caseStudy.ownTool ? "Tested on" : "Market"}>
+        {caseStudy.market}
+      </MetaItem>
+      <MetaItem term={caseStudy.ownTool ? "Code" : "Live site"}>
         <a
           href={url}
           target="_blank"

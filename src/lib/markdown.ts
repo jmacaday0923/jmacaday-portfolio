@@ -178,8 +178,8 @@ ${caseStudy.notice ? `\n${caseStudy.notice}\n` : ""}
 ${list([
   `Role: ${caseStudy.role}`,
   `Stack: ${caseStudy.stack}`,
-  `Market: ${caseStudy.market}`,
-  `Live site: ${url}`,
+  `${caseStudy.ownTool ? "Tested on" : "Market"}: ${caseStudy.market}`,
+  `${caseStudy.ownTool ? "Code" : "Live site"}: ${url}`,
   ...links.map(({ label, href }) => `${label}: ${href}`),
   `Built by: ${site.name}, ${site.url}/`,
 ])}

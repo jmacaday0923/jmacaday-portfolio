@@ -59,13 +59,17 @@ export type ConceptStudy = {
 export type CaseStudy = {
   title: string;
   intro: string;
-  /** Shown under the intro when the project is a concept. */
+  /** Shown under the intro when the project isn't client work. */
   notice?: string;
+  /** A tool of mine rather than a website. `url` is then its code, and `market` is what it was tested on. */
+  ownTool?: boolean;
   metaDescription: string;
   role: string;
   stack: string;
   market: string;
   cover: ProjectImage;
+  /** Plays in place of the cover, which becomes its poster. */
+  video?: { src: string; label: string };
   brief: string;
   built: string;
   feature: { label: string; title: string; steps: Step[] };
@@ -414,6 +418,90 @@ export const projects: Project[] = [
         title: "Let's talk about your store.",
       },
       updated: "2026-12-20",
+    },
+  },
+  {
+    slug: "rollcheck",
+    title: "Rollcheck",
+    description:
+      "A tool I built to make plugin updates safer. It updates one plugin, tries to buy something in a real browser, and undoes the update if a customer couldn't.",
+    tags: ["Own project", "Automation", "Python", "WooCommerce"],
+    filters: ["custom", "seo"],
+    image: {
+      src: "/images/rollcheck.jpg",
+      alt: "Rollcheck finds that an update has removed the Add to cart button from a product page",
+    },
+    url: "https://github.com/jmacaday0923/Rollcheck",
+    caseStudy: {
+      title: "Plugin updates, checked the way a customer shops.",
+      intro:
+        "A plugin update can hide the Add to cart button while every page still loads, so the site looks fine until sales stop. Rollcheck updates one plugin at a time, opens the site in a real browser and tries to buy something. If it can't, it puts the site back. Then it writes a report the client can read.",
+      notice:
+        "This is my own project, not client work. It runs on copies of two demo sites I built, and I made three test plugins that break on purpose.",
+      metaDescription:
+        "Rollcheck, a tool I built that updates WordPress plugins one at a time, tries to buy something in a real browser, and undoes any update that breaks the site.",
+      role: "Idea, build and testing",
+      stack: "Python, Playwright, WP-CLI, MySQL, GitHub Actions",
+      market: "A WooCommerce store and an Elementor site",
+      ownTool: true,
+      cover: {
+        src: "/images/rollcheck-cover.jpg",
+        alt: "Rollcheck finds that an update has removed the Add to cart button from a product page",
+      },
+      video: {
+        src: "/media/rollcheck.mp4",
+        label:
+          "Video, 43 seconds, no sound: an update hides the Add to cart button on a demo store. Rollcheck tries to buy, finds the button gone, undoes the update and checks that the cart works again.",
+      },
+      brief:
+        "I look after 10 to 20+ WordPress sites, and their plugins always need updates. Most go fine. The risky ones break something that's easy to miss, like a hidden button or a wrong price. Services like ManageWP can already undo a bad update. I wanted to look closer at the part that earns money: can a customer still buy?",
+      built:
+        "A Python tool that backs up every file and the whole database, updates one plugin, then adds a product to the cart the way a customer would. It also compares photos of each page, on a computer and a phone, and reads the error log. If something fails, it restores the backup and checks again. If only the design changed, the client sees before and after photos and decides.",
+      feature: {
+        label: "Under the hood",
+        title: "Three bad updates it has to catch",
+        steps: [
+          {
+            title: "A crash on one page",
+            text: "The first plugin crashes the cart page, while the home and shop pages still work. Rollcheck opens the cart, finds the crash, and names the plugin, the file and the line.",
+          },
+          {
+            title: "A missing button",
+            text: "The second hides the Add to cart button. The page loads and the button is still in its code, so a check that only reads the page would miss it. Rollcheck tries to click it.",
+          },
+          {
+            title: "A wrong price",
+            text: "The third changes prices in the database, so putting back the old files isn't enough. Rollcheck restores the database too, and the test proves it's needed.",
+          },
+        ],
+      },
+      gallery: [
+        {
+          src: "/images/rollcheck-report.jpg",
+          alt: "The top of a sample client report: 3 of 6 updates worked, 3 broke something and were undone, and the site passes every check",
+        },
+        {
+          src: "/images/rollcheck-undone.jpg",
+          alt: "Part of the report for an undone update, with photos of the product page before, with the Add to cart button, and after, without it",
+        },
+      ],
+      result:
+        "On the test store, Rollcheck kept three real updates and undid all three bad ones, each for the right reason. Checking each site five more times, with nothing changed, raised no false alarms. Testing also caught a gap of my own: the cart check missed a wrong price because delivery cost the same, so now it looks only at the item. For now it works on copies, not live stores, because restoring an old database would erase the newest orders.",
+      links: [
+        {
+          label: "See a sample report",
+          href: "https://jmacaday0923.github.io/Rollcheck/",
+        },
+        {
+          label: "See the test runs",
+          href: "https://github.com/jmacaday0923/Rollcheck/actions",
+        },
+      ],
+      closing: {
+        label: "Worried about your next update?",
+        title: "Let's talk about your site.",
+      },
+      updated: "2026-12-25",
     },
   },
   {

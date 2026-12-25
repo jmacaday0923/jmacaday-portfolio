@@ -98,7 +98,13 @@ export function caseStudyStructuredData(project: CaseStudyProject) {
           name: site.name,
           url: `${site.url}/`,
         },
-        about: { "@type": "Organization", name: title, url: project.url },
+        about: caseStudy.ownTool
+          ? {
+              "@type": "SoftwareSourceCode",
+              name: title,
+              codeRepository: project.url,
+            }
+          : { "@type": "Organization", name: title, url: project.url },
       },
       {
         "@type": "BreadcrumbList",

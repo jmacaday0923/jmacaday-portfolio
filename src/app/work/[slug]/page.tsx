@@ -67,7 +67,7 @@ export default async function CaseStudyPage({
   if (!project) notFound();
 
   const { title, caseStudy } = project;
-  const { cover, feature, gallery, result, quote, links, closing } = caseStudy;
+  const { cover, video, feature, gallery, result, quote, links, closing } = caseStudy;
   const hasOutcome = Boolean(result || quote);
 
   return (
@@ -83,7 +83,12 @@ export default async function CaseStudyPage({
         </Link>
         <header className="mt-5 mb-10">
           <SectionLabel>
-            {caseStudy.notice ? "Concept" : "Case study"} · {title}
+            {caseStudy.ownTool
+              ? "Own project"
+              : caseStudy.notice
+                ? "Concept"
+                : "Case study"}{" "}
+            · {title}
           </SectionLabel>
           <h1 className="mt-5 max-w-[760px] text-title">{caseStudy.title}</h1>
           <p className="mt-6 max-w-[710px] text-lead text-secondary">
@@ -119,16 +124,29 @@ export default async function CaseStudyPage({
             ))}
           </ul>
         )}
-        <Image
-          src={cover.src}
-          alt={cover.alt}
-          width={1920}
-          height={960}
-          loading="eager"
-          fetchPriority="high"
-          sizes="(min-width: 1264px) 1200px, calc(100vw - 64px)"
-          className="mt-14 aspect-2/1 w-full rounded-card bg-raised object-cover"
-        />
+        {video ? (
+          <video
+            src={video.src}
+            poster={cover.src}
+            aria-label={video.label}
+            controls
+            muted
+            playsInline
+            preload="none"
+            className="mt-14 aspect-video w-full rounded-card bg-raised"
+          />
+        ) : (
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            width={1920}
+            height={960}
+            loading="eager"
+            fetchPriority="high"
+            sizes="(min-width: 1264px) 1200px, calc(100vw - 64px)"
+            className="mt-14 aspect-2/1 w-full rounded-card bg-raised object-cover"
+          />
+        )}
         <div className="reveal mt-18 grid gap-12 md:mt-24 md:grid-cols-2 md:gap-14">
           <TextBlock
             id="brief-title"
