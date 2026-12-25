@@ -588,7 +588,7 @@ export const projects: Project[] = [
     slug: "rangitoto-college",
     title: "Rangitoto College",
     description:
-      "New Zealand's largest secondary school. Homepage blocks built with ACF, custom post types, and a feed that fills the monthly Mailchimp newsletter on its own. Staff just hit send.",
+      "New Zealand's largest secondary school. Homepage blocks built with ACF, custom post types, and a feed that fills the Mailchimp newsletter on its own. Staff just hit send.",
     tags: [
       "Custom dev",
       "Automation",
@@ -600,6 +600,65 @@ export const projects: Project[] = [
     filters: ["custom", "seo"],
     image: { src: "/images/rangitoto.jpg", alt: "Rangitoto College website" },
     url: "https://www.rangitoto.school.nz/",
+    caseStudy: {
+      title: "A school newsletter that fills itself in.",
+      intro:
+        "Rangitoto College is New Zealand's largest secondary school. Working through an agency, I built homepage blocks and custom post types for its website, and a feed that fills the school's email newsletter from its articles, so staff only press send.",
+      metaDescription:
+        "How I built ACF homepage blocks, custom post types and a custom RSS feed for Rangitoto College, so its Mailchimp newsletter fills itself in from the website.",
+      role: "Custom development and automation, via agency",
+      stack: "WordPress, WPBakery, ACF Pro, PHP, RSS, Mailchimp",
+      market: "New Zealand",
+      cover: {
+        src: "/images/rangitoto-cover.jpg",
+        alt: "Two parts of the Rangitoto College website: a homepage block inviting visitors to tour the campus, and an issue of its newsletter, Vista",
+      },
+      brief:
+        "A school this size always has news: awards, sport, shows and events. Its newsletter, Vista, goes on the website and out by email. Without a link between the two, staff would have to put every issue together twice.",
+      built:
+        "I built homepage blocks with ACF, so staff change the words, pictures and links in simple fields and the design stays in place. Custom post types keep newsletter articles apart from the rest of the site. Then I built a custom RSS feed that passes those articles to Mailchimp.",
+      feature: {
+        label: "Under the hood",
+        title: "How the newsletter fills itself in",
+        steps: [
+          {
+            title: "Write it once",
+            text: "Staff add each story to the website as an article. It has its own post type, so it doesn't get mixed up with the school's other pages.",
+          },
+          {
+            title: "The feed collects it",
+            text: "A custom RSS feed lists the articles in a format that Mailchimp can read.",
+          },
+          {
+            title: "Press send",
+            text: "Mailchimp fills the newsletter from the feed. Nobody has to copy and paste the stories into an email.",
+          },
+        ],
+      },
+      gallery: [
+        {
+          src: "/images/rangitoto-vista.jpg",
+          alt: "Two articles in an issue of Vista, each with a picture, a headline and a short summary",
+        },
+        {
+          src: "/images/rangitoto-results.jpg",
+          alt: "Part of a homepage block with the school's results: 348 NZQA scholarships, and a sixth year as top achieving school in New Zealand",
+        },
+      ],
+      result:
+        "Vista is still going. By December 2026 the website held 26 issues and more than 600 articles, going back to late 2021. The school publishes each issue online and emails it to its community.",
+      links: [
+        {
+          label: "Read the newsletter",
+          href: "https://www.rangitoto.school.nz/vista/",
+        },
+      ],
+      closing: {
+        label: "Doing the same job twice?",
+        title: "Let's talk about your site.",
+      },
+      updated: "2026-12-25",
+    },
   },
   {
     slug: "kinsley-group",
