@@ -20,7 +20,7 @@ export function HighlightSection({ id, content }: HighlightSectionProps) {
         size="small"
         className="reveal mb-9"
       />
-      <ul className="reveal grid gap-5 md:grid-cols-3">
+      <ul className="reveal grid gap-5 md:grid-cols-2">
         {content.items.map((item) => (
           <li
             key={item.title}
