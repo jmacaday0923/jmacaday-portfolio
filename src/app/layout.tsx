@@ -47,6 +47,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        {site.analyticsToken && process.env.NODE_ENV === "production" && (
+          <script
+            type="module"
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}
+          />
+        )}
       </body>
     </html>
   );

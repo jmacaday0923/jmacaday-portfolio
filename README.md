@@ -101,6 +101,10 @@ NEXT_PUBLIC_FORM_ENDPOINT=https://formspree.io/f/your-form-id
 
 These values are built into the site, so run `npm run build` again after changing them. Without an endpoint the form shows its error message and the email address.
 
+## Analytics
+
+Cloudflare Web Analytics counts visits without cookies. Its site token is `analyticsToken` in `src/data/site.ts`. Leave it empty to turn analytics off. It never runs in `npm run dev`.
+
 ## Deploy to Hostinger
 
 Pushing to `main` deploys the site. GitHub Actions builds it and commits `out/` to the `deploy` branch, which Hostinger pulls into `public_html`.

@@ -44,6 +44,9 @@ export const site = {
   githubUrl: "https://github.com/jmacaday0923",
   resumeUrl: "/resume.pdf",
 
+  /** Cloudflare Web Analytics site token. Public, and optional. */
+  analyticsToken: "bb9d54b90e9b4dae8eb044a735dd9a39",
+
   updated: "2026-12-25",
 };
 
